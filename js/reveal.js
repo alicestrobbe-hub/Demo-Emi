@@ -32,12 +32,13 @@
     });
   });
 
-  /* nome gigante del footer */
-  const giant = document.querySelector(".footer__giant");
-  if (giant) {
-    gsap.from(giant, {
-      yPercent: 40, opacity: 0, duration: 1.4, ease: "power3.out",
-      scrollTrigger: { trigger: giant, start: "top 98%", once: true },
+  /* logo completo in fondo al footer: entra dal basso quando arriva in vista (transizione in components.css) */
+  const footerLogo = document.querySelector(".footer__logo");
+  if (footerLogo) {
+    ScrollTrigger.create({
+      // parte quando il disegno del logo inizia a vedersi (sempre raggiungibile: il logo è in fondo alla pagina)
+      trigger: footerLogo.querySelector("svg") || footerLogo, start: "top 94%", once: true,
+      onEnter: () => footerLogo.classList.add("is-in"),
     });
   }
 })();

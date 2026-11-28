@@ -10,10 +10,12 @@ cd tools && npm install        # una volta sola (installa sharp)
 | --- | --- |
 | `node build.js` | Ricopia nav, footer e form (`tools/partials/`) in tutte le pagine, trasforma i segnaposto `{{img:nome\|alt\|sizes}}` in `<img>` completi e rigenera lo schema FAQ di `faq.html`. |
 | `node export-images.js` | Esporta le foto scelte da `assets/img nuove/` (originali, fuori dal repo) in `assets/img/` come WebP 800/1600/2400 px. |
+| `node brand-assets.js` | Prende logo e bolli dai pacchetti della designer (`Pacchetto Logo/`, `Bolli/`, fuori da git) e scrive in `assets/brand/` solo i file usati, ripuliti dai metadati; rigenera anche favicon, icona iOS, logo per Google e `partials/logo.html` (logo completo usato in barra e footer). Poi lanciare `node build.js`. |
 
 ## Dove si cambia cosa
 
-- **Colori, font, angoli**: `css/tokens.css` (palette e font sono provvisori).
+- **Colori, font, angoli**: `css/tokens.css` (palette e font ufficiali delle linee guida: 7 colori, Instrument Serif e Instrument Sans).
+- **Logo, favicon, bolli**: `assets/brand/`. Quale bollo in quale sezione è spiegato in `css/base.css` (sezione "Bolli"); per un colore nuovo aggiungerlo in `brand-assets.js`.
 - **Numero WhatsApp, link "Accedi"**: `js/config.js`.
 - **Eventi in programma**: `js/eventi-data.js`.
 - **Prezzi**: blocco `<!-- PREZZI -->` in `percorsi.html` + `tools/partials/schema-business.html`.

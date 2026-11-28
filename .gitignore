@@ -4,3 +4,8 @@ node_modules/
 
 # video originali da iPhone (troppo pesanti, nel sito va solo assets/video/emi-sport.mp4)
 assets/video/*.MOV
+
+# pacchetti originali della designer (pesanti): nel sito vanno solo i file ripuliti in assets/brand/ (tools/brand-assets.js)
+Bolli/
+Pacchetto Logo/
+.unlazy/

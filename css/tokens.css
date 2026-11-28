@@ -1,37 +1,44 @@
 /* =====================================================================
    EMI BODY MOVEMENT — DESIGN TOKENS
    ---------------------------------------------------------------------
-   ⚠️ COLORI E FONT PROVVISORI: quando arriva la brand identity della
-   designer basta cambiare i valori in questo file (sezioni 1 e 2).
-   Il resto del CSS usa solo queste variabili.
+   Brand identity ufficiale (linee guida "Font e colori" della designer).
+   I 7 colori qui sotto sono gli UNICI codici del sito: le tinte chiare
+   si ricavano mescolandoli con il panna. Il resto del CSS usa solo
+   queste variabili. Logo, favicon e bolli: assets/brand/ (tools/brand-assets.js).
    ===================================================================== */
 
 :root {
-  /* ---------- 1. PALETTE (provvisoria) ---------- */
-  --muschio: #4A5430;          /* verde principale, da tenere */
-  --muschio-scuro: #2F3622;
-  --crema: #F6F1E7;            /* sfondo base */
-  --sabbia: #E9DFCF;
-  --terracotta: #C9785A;       /* arancione morbido */
-  --terracotta-soft: #F1D9CC;
-  --azzurro: #7FA8B5;          /* blu-turchese polveroso */
-  --azzurro-soft: #DCE9EC;
-  --sole: #E9C46A;             /* giallo */
-  --sole-soft: #F7EBC8;
-  --inchiostro: #1E1F1A;       /* testo */
+  /* ---------- 1. PALETTE UFFICIALE ---------- */
+  --cioccolato: #472624;       /* Cioccolato fondente: testo, fondi scuri */
+  --mattone: #753D36;          /* Rosso mattone: colore principale, bottoni, footer */
+  --menta: #B6DDCE;            /* Verde menta */
+  --ambra: #F9BA5D;            /* Giallo ambra */
+  --panna: #FFF7DB;            /* Panna: sfondo base */
+  --terracotta: #E27C54;       /* Terracotta */
+  --oliva: #B7AE77;            /* Verde oliva chiaro */
+
+  /* tinte chiare per fondi ampi (sempre colore brand + panna) */
+  --panna-scura: color-mix(in srgb, var(--oliva) 20%, var(--panna));
+  --menta-soft: color-mix(in srgb, var(--menta) 45%, var(--panna));
+  --ambra-soft: color-mix(in srgb, var(--ambra) 35%, var(--panna));
+  --terracotta-soft: color-mix(in srgb, var(--terracotta) 28%, var(--panna));
+  --oliva-soft: color-mix(in srgb, var(--oliva) 42%, var(--panna));
 
   /* ruoli: usare questi nei componenti */
-  --bg: var(--crema);
-  --bg-alt: var(--sabbia);
-  --text: var(--inchiostro);
-  --text-soft: #4D4E45;        /* testo secondario su chiaro (contrasto ≥ 7:1 su crema) */
-  --line: rgba(30, 31, 26, 0.14);
-  --accent: var(--muschio);
-  --accent-strong: var(--muschio-scuro);
-  --on-accent: var(--crema);   /* testo su muschio */
-  --on-color: var(--inchiostro); /* testo su terracotta, azzurro, sole: sempre scuro */
+  --bg: var(--panna);
+  --bg-alt: var(--panna-scura);
+  --text: var(--cioccolato);
+  --text-soft: var(--mattone);   /* testo secondario (come nelle linee guida) */
+  --line: color-mix(in srgb, var(--cioccolato) 16%, transparent);
+  --accent: var(--mattone);
+  --accent-strong: var(--cioccolato);
+  --on-accent: var(--panna);     /* testo su mattone e cioccolato */
+  --on-color: var(--cioccolato); /* testo su menta, ambra, terracotta, oliva: sempre scuro */
+  --on-dark-soft: color-mix(in srgb, var(--panna) 80%, transparent); /* testo secondario su fondi scuri */
+  --line-on-dark: color-mix(in srgb, var(--panna) 20%, transparent);
+  --scrim: 38 18 16;             /* velo sulle foto (cioccolato più scuro): rgb(var(--scrim) / 0.5) */
 
-  /* ---------- 2. FONT (provvisori) ---------- */
+  /* ---------- 2. FONT UFFICIALI (Google Fonts) ---------- */
   --ff-serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;   /* titoli */
   --ff-sans: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;   /* testi, menu, bottoni */
 
@@ -68,7 +75,7 @@
   --t-fast: 220ms;
   --t-med: 420ms;
 
-  --shadow-soft: 0 24px 60px -28px rgba(30, 31, 26, 0.28);
+  --shadow-soft: 0 24px 60px -28px rgb(var(--scrim) / 0.32);
 }
 
 @media (min-width: 1024px) {
