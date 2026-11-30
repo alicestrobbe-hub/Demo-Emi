@@ -64,7 +64,7 @@
   /* ---------- 4. SPAZI E LAYOUT ---------- */
   --max-w: 1280px;
   --max-w-text: 680px;
-  --gutter: clamp(16px, 4.5vw, 56px);
+  --gutter: max(clamp(16px, 4.5vw, 56px), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)); /* mai sotto la tacca con il telefono in orizzontale */
   --space-section: clamp(80px, 6rem + 4vw, 168px);
   --space-block: clamp(40px, 2rem + 3vw, 80px);
   --gap: clamp(16px, 1rem + 1vw, 32px);
@@ -78,6 +78,10 @@
   --shadow-soft: 0 24px 60px -28px rgb(var(--scrim) / 0.32);
 }
 
+/* telefono: sezioni più ravvicinate, si scorre meno */
+@media (max-width: 699px) {
+  :root { --space-section: 76px; --space-block: 36px; }
+}
 @media (min-width: 1024px) {
   :root { --nav-h: 84px; }
 }

@@ -76,7 +76,7 @@ p { text-wrap: pretty; }
   text-transform: uppercase;
 }
 .eyebrow::before {
-  content: ""; width: 8px; height: 8px; border-radius: 50%;
+  content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%;
   background: currentColor; opacity: 0.7;
 }
 
