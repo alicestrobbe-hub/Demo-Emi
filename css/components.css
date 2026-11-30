@@ -181,13 +181,6 @@
 .phero--peek .phero__text > * + * { margin-top: clamp(10px, 1.7svh, 18px); }
 .phero--peek .phero__text h1 { font-size: min(var(--fs-h1), 7.4svh); max-width: 16ch; }
 .phero--peek .phero__media { min-height: 0; }
-@media (max-width: 899px) {
-  .phero--peek .phero__text h1 { font-size: clamp(2.4rem, 7.2svh, 3.4rem); }
-  .phero--peek .lead { font-size: 1.0625rem; line-height: 1.45; }
-  .phero--peek .btn { min-height: 48px; padding-inline: 14px; }
-  .phero--peek .btn-row { gap: 8px; }
-  .phero--peek .bollo { --bollo-w: 76px; }
-}
 @media (min-width: 900px) {
   .phero--peek { --peek: clamp(176px, 24svh, 264px); grid-template-rows: none; min-height: min(calc(100svh - var(--peek)), 920px); }
   .phero--peek .phero__text { padding-block: clamp(20px, 4svh, 72px); }

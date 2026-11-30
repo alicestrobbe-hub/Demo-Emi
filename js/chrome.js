@@ -10,6 +10,15 @@
   });
   if (cfg.accediUrl) document.querySelectorAll("[data-accedi]").forEach((a) => (a.href = cfg.accediUrl));
 
+  /* Link con una destinazione diversa su telefono (data-href-mobile), es. le carte dei percorsi in home */
+  const narrow = window.matchMedia("(max-width: 959px)");
+  document.querySelectorAll("[data-href-mobile]").forEach((a) => {
+    const desktopHref = a.getAttribute("href");
+    const sync = () => a.setAttribute("href", narrow.matches ? a.dataset.hrefMobile : desktopHref);
+    sync();
+    narrow.addEventListener("change", sync);
+  });
+
   /* Nav: sfondo pieno dopo lo scroll, si nasconde scendendo e ricompare salendo */
   const nav = document.querySelector("[data-nav-root]");
   if (!nav) return;
@@ -50,21 +59,33 @@
   window.EBM = window.EBM || {};
   window.EBM.hideNav = () => { lastY = Math.max(window.scrollY, 0); travel = 0; setHidden(true); };
 
-  /* Arrivo da un'altra pagina: font e foto possono spostare la sezione mentre si caricano,
-     quindi la posizione si ricontrolla finché la persona non tocca nulla. */
-  const landing = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+  /* Arrivo da un'altra pagina su una sezione a schermo intero:
+     - computer: si allinea la sezione (titolo + carte), anche se il link era di una singola carta
+     - telefono: le carte sono in colonna, quindi si centra la carta scelta (percorsi.html#flow)
+     Font e foto possono spostare la pagina mentre si caricano: la posizione si ricontrolla
+     finché la persona non tocca nulla. */
+  const hashEl = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+  const screenEl = hashEl && hashEl.closest("[data-full-view]");
   const navEntry = performance.getEntriesByType("navigation")[0];
-  if (landing && landing.hasAttribute("data-full-view") && (!navEntry || navEntry.type === "navigate")) {
+  if (screenEl && (!navEntry || navEntry.type === "navigate")) {
+    const wide = window.matchMedia("(min-width: 960px)").matches;
+    const target = wide ? screenEl : hashEl;
+    const isCard = target !== screenEl;
+    // posizione vera nella pagina: offsetTop non risente dell'animazione di entrata (getBoundingClientRect sì)
+    const pageTop = (el) => { let y = 0; for (let n = el; n; n = n.offsetParent) y += n.offsetTop; return y; };
     let touched = false;
     ["wheel", "touchstart", "pointerdown", "keydown"].forEach((type) =>
       window.addEventListener(type, () => { touched = true; }, { once: true, passive: true }));
     const land = () => {
       if (touched) return;
-      const y = Math.round(landing.getBoundingClientRect().top + window.scrollY);
+      // carta: centrata nello schermo; se è più alta dello schermo, si parte dal suo bordo superiore
+      const gap = isCard ? Math.max((window.innerHeight - target.offsetHeight) / 2, 12) : 0;
+      const y = Math.round(pageTop(target) - gap);
       if (Math.abs(y - window.scrollY) > 1) window.scrollTo(0, y);
       window.EBM.hideNav();
     };
     land();
+    if (isCard) target.classList.add("is-landed");
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(land);
     window.addEventListener("load", () => { land(); requestAnimationFrame(land); });
   }

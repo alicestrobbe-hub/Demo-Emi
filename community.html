@@ -91,16 +91,16 @@
 <main id="main">
 
   <section class="hero" aria-labelledby="hero-title">
-    <div class="hero__media">
+    <div class="hero__media hero__media--batti">
       <img src="assets/img/community-batti-cinque-1600.webp" srcset="assets/img/community-batti-cinque-800.webp 800w, assets/img/community-batti-cinque-1600.webp 1600w, assets/img/community-batti-cinque-2400.webp 2400w" sizes="100vw" width="6048" height="4024" alt="Emi e le allieve si danno il cinque a fine allenamento nello studio di Bolzano" fetchpriority="high" decoding="async" />
     </div>
     <div class="container hero__content">
-      <p class="eyebrow">Community</p>
+      <p class="eyebrow eyebrow--tag">Community</p>
       <h1 id="hero-title" class="t-h1">Ci alleniamo insieme. Viviamo <em>molto di più</em>.</h1>
     </div>
   </section>
 
-  <section class="section bg-panna" aria-label="La community">
+  <section class="section section--peek-sm bg-panna" aria-label="La community">
     <div class="container container--narrow intro-center" data-reveal>
       <img class="bollo bollo--inline" src="assets/brand/bollo-gruppo-terracotta.svg" width="296" height="356" alt="" loading="lazy" decoding="async" />
       <!-- TESTO PROVVISORIO -->
@@ -203,7 +203,7 @@
         <p class="eyebrow">Galleria</p>
         <h2 id="galleria-title">Un po' di <em>noi</em>.</h2>
       </header>
-      <div class="gallery">
+      <div class="gallery" tabindex="0" role="region" aria-label="Galleria di foto, scorri per vederle tutte">
         <figure><img src="assets/img/galleria-02-1600.webp" srcset="assets/img/galleria-02-800.webp 800w, assets/img/galleria-02-1600.webp 1600w, assets/img/galleria-02-2400.webp 2400w" sizes="(min-width: 900px) 30vw, 50vw" width="3687" height="5542" alt="Allieve che si riscaldano con le ginocchia alte in sala" loading="lazy" decoding="async" /></figure>
         <figure><img src="assets/img/galleria-01-1600.webp" srcset="assets/img/galleria-01-800.webp 800w, assets/img/galleria-01-1600.webp 1600w, assets/img/galleria-01-2400.webp 2400w" sizes="(min-width: 900px) 30vw, 50vw" width="5897" height="3924" alt="Il gruppo si riscalda in piedi nella luce del mattino" loading="lazy" decoding="async" /></figure>
         <figure><img src="assets/img/galleria-05-1600.webp" srcset="assets/img/galleria-05-800.webp 800w, assets/img/galleria-05-1600.webp 1600w, assets/img/galleria-05-2400.webp 2400w" sizes="(min-width: 900px) 30vw, 50vw" width="6048" height="4024" alt="Emi e un'allieva ridono durante uno squat" loading="lazy" decoding="async" /></figure>
@@ -276,7 +276,7 @@
 
   <div class="field">
     <label for="f-email">Email</label>
-    <input type="email" id="f-email" name="email" autocomplete="email" maxlength="200" required />
+    <input type="email" id="f-email" name="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" maxlength="200" required />
   </div>
 
   <div class="field">
@@ -301,7 +301,7 @@
 
   <div class="field" data-phone-field hidden>
     <label for="f-telefono">Il tuo numero</label>
-    <input type="tel" id="f-telefono" name="telefono" autocomplete="tel" maxlength="40" />
+    <input type="tel" id="f-telefono" name="telefono" autocomplete="tel" inputmode="tel" maxlength="40" />
   </div>
 
   <div class="field">

@@ -249,14 +249,14 @@
         <a class="link-arrow" href="percorsi.html">Confronta i percorsi</a>
       </header>
       <div class="pcards-preview">
-        <a class="pcard-mini bg-ambra-soft" href="percorsi.html#durata" data-reveal>
+        <a class="pcard-mini bg-ambra-soft" href="percorsi.html#durata" data-href-mobile="percorsi.html#start" data-reveal>
           <span class="pcard-mini__name">START</span>
           <span class="pcard-mini__freq">1 volta a settimana</span>
           <!-- TESTO PROVVISORIO -->
           <p>Per iniziare con calma, imparare la tecnica e costruire una base solida.</p>
           <span class="link-arrow">Scopri START</span>
         </a>
-        <a class="pcard-mini bg-terracotta-soft" href="percorsi.html#durata" data-reveal>
+        <a class="pcard-mini bg-terracotta-soft" href="percorsi.html#durata" data-href-mobile="percorsi.html#flow" data-reveal>
           <span class="pill bg-terracotta">il più scelto</span>
           <span class="pcard-mini__name">FLOW</span>
           <span class="pcard-mini__freq">2 volte a settimana</span>
@@ -264,7 +264,7 @@
           <p>Il ritmo giusto per vedere i cambiamenti e farli diventare abitudine.</p>
           <span class="link-arrow">Scopri FLOW</span>
         </a>
-        <a class="pcard-mini bg-menta" href="percorsi.html#durata" data-reveal>
+        <a class="pcard-mini bg-menta" href="percorsi.html#durata" data-href-mobile="percorsi.html#boost" data-reveal>
           <span class="pcard-mini__name">BOOST</span>
           <span class="pcard-mini__freq">3 volte a settimana</span>
           <!-- TESTO PROVVISORIO -->
@@ -279,7 +279,7 @@
   <!-- bollo a cavallo tra le due sezioni (spirale) -->
   <div class="bollo-sep bollo-sep--left" aria-hidden="true"><img class="bollo " src="assets/brand/bollo-spirale-ambra.svg" width="296" height="356" alt="" loading="lazy" decoding="async" /></div>
 
-  <section class="banner banner--salto" aria-label="Lo studio" data-parallax>
+  <section class="banner banner--salto" aria-label="Lo studio" data-parallax="top">
     <picture>
       <source media="(max-width: 699px)" srcset="assets/img/studio-salto-mobile-800.webp 800w, assets/img/studio-salto-mobile-1200.webp 1200w" sizes="100vw" width="1200" height="1027" />
       <img src="assets/img/studio-salto-1600.webp" srcset="assets/img/studio-salto-800.webp 800w, assets/img/studio-salto-1600.webp 1600w, assets/img/studio-salto-2400.webp 2400w" sizes="100vw" width="2400" height="1270" alt="Un'allieva salta sul cubo di legno mentre Emi la segue con lo sguardo; dietro, altre due ragazze si allenano nello studio pieno di luce" loading="lazy" decoding="async" />
@@ -410,7 +410,7 @@
 
   <div class="field">
     <label for="f-email">Email</label>
-    <input type="email" id="f-email" name="email" autocomplete="email" maxlength="200" required />
+    <input type="email" id="f-email" name="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" maxlength="200" required />
   </div>
 
   <div class="field">
@@ -435,7 +435,7 @@
 
   <div class="field" data-phone-field hidden>
     <label for="f-telefono">Il tuo numero</label>
-    <input type="tel" id="f-telefono" name="telefono" autocomplete="tel" maxlength="40" />
+    <input type="tel" id="f-telefono" name="telefono" autocomplete="tel" inputmode="tel" maxlength="40" />
   </div>
 
   <div class="field">
