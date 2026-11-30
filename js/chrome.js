@@ -45,6 +45,30 @@
   window.addEventListener("scroll", onScroll, { passive: true });
   nav.addEventListener("focusin", () => setHidden(false));
 
+  /* Sezioni a schermo intero (data-full-view, es. percorsi.html#durata): quando ci si arriva
+     la barra si nasconde, così non copre il titolo. Ricompare appena si scorre verso l'alto. */
+  window.EBM = window.EBM || {};
+  window.EBM.hideNav = () => { lastY = Math.max(window.scrollY, 0); travel = 0; setHidden(true); };
+
+  /* Arrivo da un'altra pagina: font e foto possono spostare la sezione mentre si caricano,
+     quindi la posizione si ricontrolla finché la persona non tocca nulla. */
+  const landing = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+  const navEntry = performance.getEntriesByType("navigation")[0];
+  if (landing && landing.hasAttribute("data-full-view") && (!navEntry || navEntry.type === "navigate")) {
+    let touched = false;
+    ["wheel", "touchstart", "pointerdown", "keydown"].forEach((type) =>
+      window.addEventListener(type, () => { touched = true; }, { once: true, passive: true }));
+    const land = () => {
+      if (touched) return;
+      const y = Math.round(landing.getBoundingClientRect().top + window.scrollY);
+      if (Math.abs(y - window.scrollY) > 1) window.scrollTo(0, y);
+      window.EBM.hideNav();
+    };
+    land();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(land);
+    window.addEventListener("load", () => { land(); requestAnimationFrame(land); });
+  }
+
   /* Menu mobile a schermo intero */
   const burger = nav.querySelector(".nav__burger");
   const menu = document.getElementById("menu-mobile");

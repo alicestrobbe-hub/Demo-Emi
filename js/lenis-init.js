@@ -33,6 +33,11 @@
     const el = document.querySelector(id);
     if (!el) return;
     e.preventDefault();
+    if (el.hasAttribute("data-full-view")) {
+      // sezione a schermo intero: si allinea esatta al bordo dello schermo, senza spazio per la barra
+      lenis.scrollTo(el, { offset: 0, duration: 1.4, onComplete: () => window.EBM.hideNav && window.EBM.hideNav() });
+      return;
+    }
     lenis.scrollTo(el, { offset: -(parseInt(getComputedStyle(document.documentElement).getPropertyValue("--nav-h")) || 72) - 16, duration: 1.4 });
   });
 })();

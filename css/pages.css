@@ -125,6 +125,10 @@
 .switch button[aria-pressed="true"] { background: var(--mattone); color: var(--panna); }
 .switch__save { font-size: 0.75rem; padding: 3px 9px; border-radius: var(--r-pill); background: var(--ambra); color: var(--cioccolato); }
 
+/* "Scegli la durata" (percorsi.html#durata) */
+.durata { padding-top: 0; }
+.durata__screen { padding-block: clamp(20px, 3svh, 32px) 0; scroll-margin-top: calc(-1 * (var(--nav-h) + 16px)); } /* annulla scroll-padding: si allinea al bordo dello schermo */
+
 .plans { display: grid; gap: var(--gap); align-items: stretch; }
 @media (min-width: 960px) { .plans { grid-template-columns: repeat(3, 1fr); } }
 .plans[data-show="trimestrale"] [data-prezzo="semestrale"],
@@ -153,6 +157,38 @@
   border-left: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg);
 }
 .plan .btn { margin-top: auto; align-self: flex-start; }
+/* su computer: una schermata esatta, con titolo, interruttore e tre carte centrati.
+   Spazi e numeri grandi si adattano all'altezza dello schermo (svh), così ci sta tutto anche sui portatili. */
+@media (min-width: 960px) {
+  .durata__screen {
+    min-height: 100svh; padding-block: clamp(14px, 2.6svh, 48px);
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .durata .section-head { margin-bottom: clamp(10px, 2svh, 32px); }
+  .durata .section-head > * + * { margin-top: clamp(4px, 1.1svh, 16px); }
+  .durata .section-head h2 { font-size: min(var(--fs-h2), 6.4svh); }
+  .durata .section-head .lead { font-size: min(var(--fs-lead), 2.3svh); }
+  .durata .switch { margin-bottom: clamp(24px, 3.6svh, 48px); padding: 4px; }
+  .durata .switch button { min-height: 44px; padding-block: 8px; }
+  .durata .plan { gap: clamp(8px, 1.5svh, 18px); padding-block: clamp(16px, 2.8svh, 44px); }
+  .durata .plan__name, .durata .plan__amount { font-size: min(clamp(3rem, 2.4rem + 2vw, 4.2rem), 6svh); }
+  .durata .plan__freq, .durata .plan__term { margin-top: clamp(2px, 0.7svh, 8px); }
+  .durata .plan__price { padding-block: clamp(8px, 1.6svh, 22px); }
+  .durata .plan__list { gap: clamp(0px, 0.6svh, 8px); }
+  .durata .plan .btn { min-height: clamp(44px, 5.8svh, 52px); padding-block: 8px; }
+}
+/* portatili con schermo basso: testi delle carte un filo più piccoli e fitti */
+@media (min-width: 960px) and (max-height: 840px) {
+  .durata .plan { font-size: 0.9375rem; line-height: 1.4; }
+  .durata .plan__list li { font-size: inherit; line-height: inherit; }
+}
+@media (min-width: 960px) and (max-height: 715px) {
+  .durata__screen { padding-block: 10px; }
+  .durata .section-head .lead { font-size: 0.9375rem; line-height: 1.35; }
+  .durata .switch button { min-height: 38px; padding-block: 4px; }
+  .durata .plan { gap: 8px; padding-block: 14px; }
+  .durata .plan__badge { top: 16px; }
+}
 .plans__note { text-align: center; margin-top: 40px; }
 @media (min-width: 900px) { .split__narrow { max-width: 460px; justify-self: center; width: 100%; } }
 

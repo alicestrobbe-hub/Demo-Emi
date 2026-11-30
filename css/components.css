@@ -174,6 +174,36 @@
   .phero--reverse .phero__media { order: -1; }
   .phero--reverse .phero__text { padding-left: clamp(40px, 5vw, 96px); padding-right: max(var(--gutter), calc((100vw - var(--max-w)) / 2)); }
 }
+/* variante "peek" (Metodo, Percorsi): la hero lascia vedere sotto di sé il titolo della sezione dopo.
+   --peek = quanto della sezione dopo si vede appena si apre la pagina. I testi seguono anche l'altezza dello schermo. */
+.phero--peek { --peek: clamp(112px, 16.5svh, 170px); min-height: calc(100svh - var(--peek)); grid-template-rows: auto minmax(100px, 1fr); }
+.phero--peek .phero__text { padding-block: clamp(20px, 3.6svh, 40px); }
+.phero--peek .phero__text > * + * { margin-top: clamp(10px, 1.7svh, 18px); }
+.phero--peek .phero__text h1 { font-size: min(var(--fs-h1), 7.4svh); max-width: 16ch; }
+.phero--peek .phero__media { min-height: 0; }
+@media (max-width: 899px) {
+  .phero--peek .phero__text h1 { font-size: clamp(2.4rem, 7.2svh, 3.4rem); }
+  .phero--peek .lead { font-size: 1.0625rem; line-height: 1.45; }
+  .phero--peek .btn { min-height: 48px; padding-inline: 14px; }
+  .phero--peek .btn-row { gap: 8px; }
+  .phero--peek .bollo { --bollo-w: 76px; }
+}
+@media (min-width: 900px) {
+  .phero--peek { --peek: clamp(176px, 24svh, 264px); grid-template-rows: none; min-height: min(calc(100svh - var(--peek)), 920px); }
+  .phero--peek .phero__text { padding-block: clamp(20px, 4svh, 72px); }
+  .phero--peek .phero__text > * + * { margin-top: clamp(12px, 2.2svh, 24px); }
+  .phero--peek .phero__text h1 { font-size: min(var(--fs-h1), 10svh); }
+  .phero--peek .phero__text .lead { font-size: min(var(--fs-lead), 2.8svh); max-width: 42ch; }
+}
+/* sezione subito dopo una hero "peek": il titolo sta in alto, così si vede senza scorrere */
+.section--peek { padding-top: clamp(20px, 3svh, 32px); }
+.section--peek .section-head { max-width: none; }
+.section--peek .section-head > * + * { margin-top: 12px; }
+@media (min-width: 900px) {
+  .section--peek { padding-top: clamp(28px, 4.4svh, 56px); }
+  .section--peek .section-head h2 { font-size: min(var(--fs-h2), 8.4svh); }
+}
+
 /* variante con foto ad arco su sfondo panna */
 .phero--arch .phero__media { padding: 0 var(--gutter) 48px; min-height: 0; }
 .phero--arch .phero__media .photo { aspect-ratio: 4 / 5; max-width: 520px; margin-inline: auto; }

@@ -42,7 +42,7 @@
   "url": "https://www.emibodymovement.it/",
   "image": "https://www.emibodymovement.it/assets/img/hero-gruppo-1600.webp",
   "logo": "https://www.emibodymovement.it/assets/brand/logo-512.png",
-  "email": "ciao@emibodymovement.it",
+  "email": "emibodymovement@gmail.com",
   "priceRange": "€€",
   "address": {
     "@type": "PostalAddress",
@@ -127,14 +127,14 @@
 
 <main id="main">
 
-  <section class="phero" aria-labelledby="hero-title">
+  <section class="phero phero--peek" aria-labelledby="hero-title">
     <div class="phero__text bg-mattone">
       <p class="eyebrow">Percorsi</p>
       <h1 id="hero-title">Trova il tuo <em>ritmo</em>.</h1>
       <!-- TESTO PROVVISORIO -->
       <p class="lead">Una, due o tre volte a settimana. Lezioni da un'ora, in gruppi di massimo cinque persone, con un percorso pensato per te.</p>
       <div class="btn-row">
-        <a class="btn btn--light" href="#piani-titolo">Vedi i percorsi</a>
+        <a class="btn btn--light" href="#durata">Vedi i percorsi</a>
         <a class="btn btn--ghost" href="https://wa.me/?text=Ciao%20Emi%2C%20vorrei%20prenotare%20una%20prova%20gratuita!" data-wa target="_blank" rel="noopener">Prenota una prova</a>
       </div>
     </div>
@@ -144,9 +144,12 @@
     </div>
   </section>
 
-  <section class="section bg-panna" aria-labelledby="piani-titolo">
-    <div class="container">
-      <header class="section-head section-head--center" data-reveal>
+  <!-- "Scegli la durata": su computer occupa una schermata esatta (titolo + tre carte centrati).
+       Ci arrivano le carte della home (percorsi.html#durata). Il titolo non ha data-reveal:
+       si deve vedere subito sotto la hero. -->
+  <section class="section durata bg-panna" aria-labelledby="piani-titolo">
+    <div class="container durata__screen" id="durata" data-full-view>
+      <header class="section-head section-head--center">
         <p class="eyebrow">Scegli la durata</p>
         <h2 id="piani-titolo">Tre percorsi, <em>due durate</em>.</h2>
         <p class="lead muted">Tutte le lezioni durano 1 ora. Con il semestrale paghi meno ogni lezione.</p>
@@ -246,7 +249,8 @@
 
       </div>
       <!-- /PREZZI -->
-
+    </div>
+    <div class="container">
       <p class="plans__note muted small">Prima di scegliere puoi fare una lezione di prova gratuita.</p>
     </div>
   </section>
@@ -466,7 +470,7 @@
         <ul>
           <li><address>Via Bivio 62/C<br />39100 Bolzano (BZ)</address></li>
           <li><a href="https://wa.me/?text=Ciao%20Emi%2C%20vorrei%20prenotare%20una%20prova%20gratuita!" data-wa target="_blank" rel="noopener">WhatsApp</a></li>
-          <li><a href="mailto:ciao@emibodymovement.it">ciao@emibodymovement.it</a></li>
+          <li><a href="mailto:emibodymovement@gmail.com">emibodymovement@gmail.com</a></li>
           <li><a href="#accedi" data-accedi>Accedi all'area clienti</a></li>
         </ul>
       </div>
