@@ -8,9 +8,9 @@
 <link rel="canonical" href="https://www.emibodymovement.it/cookie.html" />
 <meta name="robots" content="noindex, follow" />
 <!-- @include head -->
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..600;1,400..600&family=Instrument+Serif:ital@0;1&display=swap" />
+<link rel="preload" href="assets/fonts/instrument-sans-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="assets/fonts/instrument-serif-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="css/fonts.css" />
 <link rel="stylesheet" href="css/tokens.css" />
 <link rel="stylesheet" href="css/base.css" />
 <link rel="stylesheet" href="css/components.css" />
@@ -89,9 +89,9 @@
       <!-- TESTO PROVVISORIO: da completare con la consulenza privacy -->
       <p>Questo sito non usa cookie di profilazione.</p>
       <p><strong>Mappa di Google.</strong> Nella pagina Contatti la mappa di Google Maps si carica solo dopo che premi "Mostra la mappa". Da quel momento Google può impostare i propri cookie. La tua scelta viene ricordata in questo browser (memoria locale) per non chiedertela di nuovo.</p>
-      <p><strong>Font.</strong> I caratteri tipografici sono caricati da Google Fonts.</p>
+      <p><strong>Font e script.</strong> Caratteri tipografici e script sono serviti direttamente da questo sito: aprendo le pagine il tuo browser non contatta servizi esterni.</p>
       <p>Per qualsiasi domanda scrivi a <a href="mailto:emibodymovement@gmail.com">emibodymovement@gmail.com</a>.</p>
-      <p><button type="button" class="btn btn--ghost btn--sm" onclick="try{localStorage.removeItem('emi-consenso-mappe')}catch(e){};this.textContent='Consenso alla mappa revocato'">Revoca il consenso alla mappa</button></p>
+      <p><button type="button" class="btn btn--ghost btn--sm" data-revoca-mappa>Revoca il consenso alla mappa</button></p>
     </div>
   </section>
 </main>
@@ -162,9 +162,10 @@
 <!-- @end footer -->
 <!-- @include scripts -->
 <script src="js/config.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js" defer></script>
+<!-- librerie servite dal sito (stesse versioni di prima, uguali ai pacchetti npm): niente CDN esterni -->
+<script src="js/vendor/gsap.min.js" defer></script>
+<script src="js/vendor/ScrollTrigger.min.js" defer></script>
+<script src="js/vendor/lenis.min.js" defer></script>
 <script src="js/reduced-motion.js" defer></script>
 <script src="js/gsap-setup.js" defer></script>
 <script src="js/lenis-init.js" defer></script>

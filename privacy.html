@@ -8,9 +8,9 @@
 <link rel="canonical" href="https://www.emibodymovement.it/privacy.html" />
 <meta name="robots" content="noindex, follow" />
 <!-- @include head -->
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..600;1,400..600&family=Instrument+Serif:ital@0;1&display=swap" />
+<link rel="preload" href="assets/fonts/instrument-sans-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="assets/fonts/instrument-serif-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="css/fonts.css" />
 <link rel="stylesheet" href="css/tokens.css" />
 <link rel="stylesheet" href="css/base.css" />
 <link rel="stylesheet" href="css/components.css" />
@@ -86,7 +86,7 @@
   </section>
   <section class="section section--flush-top bg-panna">
     <div class="container container--narrow prose legal">
-      <p>L'informativa completa è in preparazione e sarà pubblicata qui a breve.</p>
+      <p>L'informativa completa, anche per i dati che lasci nel form contatti, è qui: <a href="https://emi-gestionale.vercel.app/privacy">informativa privacy di Emi Body Movement</a>.</p>
       <p>Per domande sui tuoi dati o per chiedere di cancellarli scrivi a <a href="mailto:emibodymovement@gmail.com">emibodymovement@gmail.com</a>.</p>
     </div>
   </section>
@@ -158,9 +158,10 @@
 <!-- @end footer -->
 <!-- @include scripts -->
 <script src="js/config.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js" defer></script>
+<!-- librerie servite dal sito (stesse versioni di prima, uguali ai pacchetti npm): niente CDN esterni -->
+<script src="js/vendor/gsap.min.js" defer></script>
+<script src="js/vendor/ScrollTrigger.min.js" defer></script>
+<script src="js/vendor/lenis.min.js" defer></script>
 <script src="js/reduced-motion.js" defer></script>
 <script src="js/gsap-setup.js" defer></script>
 <script src="js/lenis-init.js" defer></script>

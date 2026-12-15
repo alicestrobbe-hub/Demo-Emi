@@ -1,0 +1,12 @@
+# Sul sito vanno solo pagine e file che le pagine usano.
+# Note di lavoro, strumenti di build e workflow restano nel repository.
+.github
+tools
+AGENTS.md
+CLAUDE.md
+GESTIONALE.md
+README.md
+package.json
+package-lock.json
+*.zip
+.DS_Store
