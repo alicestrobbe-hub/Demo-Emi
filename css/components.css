@@ -123,6 +123,24 @@
 .menu__social a { text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
 .menu__social svg { width: 20px; height: 20px; }
 @media (min-width: 1180px) { .menu { display: none; } }
+/* iPhone: lo scroll dentro il menu non trascina la pagina sotto */
+.menu { overscroll-behavior: contain; }
+/* apertura: le voci salgono a cascata (solo trasformazioni e opacità) */
+.js-motion .menu__links li, .js-motion .menu__bottom {
+  opacity: 0; transform: translateY(14px);
+  transition: opacity 0.2s var(--ease), transform 0.2s var(--ease);
+}
+.js-motion.menu-open .menu__links li, .js-motion.menu-open .menu__bottom {
+  opacity: 1; transform: none;
+  transition: opacity 0.5s var(--ease), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.js-motion.menu-open .menu__links li:nth-child(2) { transition-delay: 0.04s; }
+.js-motion.menu-open .menu__links li:nth-child(3) { transition-delay: 0.08s; }
+.js-motion.menu-open .menu__links li:nth-child(4) { transition-delay: 0.12s; }
+.js-motion.menu-open .menu__links li:nth-child(5) { transition-delay: 0.16s; }
+.js-motion.menu-open .menu__links li:nth-child(6) { transition-delay: 0.2s; }
+.js-motion.menu-open .menu__links li:nth-child(n+7) { transition-delay: 0.24s; }
+.js-motion.menu-open .menu__bottom { transition-delay: 0.28s; }
 
 /* ---------- HERO A TUTTO SCHERMO (foto) ---------- */
 .hero {
@@ -148,6 +166,18 @@
 .hero h1 { max-width: 11ch; }
 .hero h1.t-h1 { max-width: 17ch; }
 .hero .lead { max-width: 34ch; }
+/* entrata: la foto si allarga piano e il testo sale a gradini. Solo opacità e trasformazioni,
+   che il telefono anima sulla scheda grafica: restano fluide anche mentre la pagina carica */
+.js-motion .hero__media img:not(.bollo) { animation: hero-zoom 2.2s cubic-bezier(0.33, 1, 0.68, 1) both; }
+.js-motion .hero__media--gruppo img:not(.bollo) { transform-origin: 50% 0; }
+.js-motion .hero__content > *,
+.js-motion .hero__copy > * { animation: hero-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.js-motion .hero__content > :nth-child(2), .js-motion .hero__copy > :nth-child(2) { animation-delay: 0.08s; }
+.js-motion .hero__content > :nth-child(3), .js-motion .hero__copy > :nth-child(3) { animation-delay: 0.16s; }
+.js-motion .hero__content > :nth-child(n+4), .js-motion .hero__copy > :nth-child(n+4) { animation-delay: 0.24s; }
+.js-motion .hero__content--community > .hero__copy { animation: none; }
+@keyframes hero-zoom { from { scale: 1.08; } to { scale: 1; } }
+@keyframes hero-in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 
 /* ---------- HERO DI PAGINA (split testo + foto) ---------- */
 .phero {
@@ -242,6 +272,7 @@
 }
 .promo strong { font-family: var(--ff-serif); font-weight: 400; font-size: 1.35rem; font-style: italic; }
 .promo a { font-weight: 600; }
+.promo__short { display: none; }
 
 /* ---------- CARD ---------- */
 .card {

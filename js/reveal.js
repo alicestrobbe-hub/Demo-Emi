@@ -14,12 +14,13 @@
       gsap.to(els, { opacity: 1, y: 0, duration: 1, ease: "power3.out", stagger: 0.1, overwrite: true }),
   });
 
-  /* hero: leggero zoom-out della foto e testo che entra */
+  /* Parallasse legata allo scroll solo con mouse/trackpad: lì lo scroll passa da Lenis ed è
+     sincronizzato. Sul telefono lo scroll è nativo e la foto inseguirebbe il dito a scatti. */
+  const touch = window.matchMedia("(hover: none), (pointer: coarse)").matches;
+
+  /* hero: lo zoom d'entrata della foto e il testo che sale sono in CSS (components.css, hero-zoom/hero-in) */
   const heroImg = document.querySelector(".hero__media img");
-  if (heroImg) {
-    // hero home: lo zoom parte dal bordo superiore, così non taglia le teste nemmeno all'inizio
-    const transformOrigin = heroImg.closest(".hero__media--gruppo") ? "50% 0%" : "50% 50%";
-    gsap.fromTo(heroImg, { scale: 1.08, transformOrigin }, { scale: 1, duration: 2.2, ease: "power2.out" });
+  if (heroImg && !touch) {
     gsap.to(heroImg, {
       yPercent: 8, ease: "none",
       scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true },
@@ -27,7 +28,7 @@
   }
 
   /* foto con parallasse delicata */
-  document.querySelectorAll("[data-parallax] img").forEach((img) => {
+  if (!touch) document.querySelectorAll("[data-parallax] img").forEach((img) => {
     const box = img.closest("[data-parallax]");
     if (box.dataset.parallax === "top") {
       // foto agganciata in alto: niente spostamento verticale (taglierebbe le teste), solo un lieve zoom dal bordo superiore

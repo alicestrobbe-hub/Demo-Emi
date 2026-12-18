@@ -32,7 +32,9 @@
   /* scala, opacità e sfocatura in base alla distanza dal centro */
   const SCALE = [1, 0.84, 0.72, 0.64];
   const OPACITY = [1, 0.62, 0.3, 0];
-  const BLUR = [0, 1.5, 3, 4];
+  // sfocatura solo con mouse/trackpad: sul telefono è l'effetto più pesante da animare,
+  // scala e opacità bastano a dare profondità
+  const BLUR = window.matchMedia("(hover: none), (pointer: coarse)").matches ? [0, 0, 0, 0] : [0, 1.5, 3, 4];
   const at = (arr, d) => arr[Math.min(d, arr.length - 1)];
 
   let active = 0;
@@ -63,7 +65,7 @@
       card.style.transition = !animate || jump ? "none" : "";
       card.style.transform = `translateX(${x}px) scale(${at(SCALE, d)})`;
       card.style.opacity = at(OPACITY, d);
-      card.style.filter = d ? `blur(${at(BLUR, d)}px)` : "none";
+      card.style.filter = at(BLUR, d) ? `blur(${at(BLUR, d)}px)` : "none";
       card.style.zIndex = String(10 - d);
       card.classList.toggle("is-active", o === 0);
       card.inert = o !== 0; // link e testo selezionabili solo nella card al centro
