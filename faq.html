@@ -209,7 +209,10 @@
 
 <main id="main">
 
-  <section class="thero bg-panna" aria-labelledby="hero-title">
+  <!-- titolo, domande e "Hai ancora un dubbio?" su un unico fondo panna
+       con velature menta e arancio sfumate (.faq-flow in pages.css) -->
+  <div class="faq-flow">
+  <section class="thero" aria-labelledby="hero-title">
     <div class="container bollo-host">
       <img class="bollo bollo--lg thero__bollo bollo--spin" src="assets/brand/bollo-payoff-terracotta.svg" width="254" height="254" alt="" decoding="async" />
       <p class="eyebrow">FAQ</p>
@@ -218,7 +221,7 @@
     </div>
   </section>
 
-  <section class="section section--flush-top bg-panna">
+  <section class="section section--flush-top">
     <div class="container faq-layout">
       <nav class="faq-nav" aria-label="Temi delle domande">
         <ul>
@@ -308,13 +311,15 @@
     </div>
   </section>
 
-  <section class="cta-split" aria-labelledby="cta-title">
-    <figure class="cta-split__media">
-      <img src="assets/img/emi-accoglienza-1600.webp" srcset="assets/img/emi-accoglienza-800.webp 800w, assets/img/emi-accoglienza-1600.webp 1600w, assets/img/emi-accoglienza-2400.webp 2400w" sizes="(min-width: 900px) 50vw, 100vw" width="5766" height="3788" alt="Emi sorride a braccia aperte nello studio luminoso" loading="lazy" decoding="async" />
-    
-      <img class="bollo bollo--in-tr" src="assets/brand/bollo-spirale-ambra.svg" width="296" height="356" alt="" loading="lazy" decoding="async" />
-    </figure>
-    <div class="cta-split__card bg-menta">
+  <!-- chiusura: foto di Emi ad arco con il contorno sfalsato, accanto l'invito a scriverle -->
+  <section class="section faq-cta" aria-labelledby="cta-title">
+    <div class="container split">
+      <div class="arch-deco faq-cta__media" data-reveal>
+        <figure class="photo photo--arch ratio-4x5 frame-accoglienza">
+          <img src="assets/img/emi-accoglienza-1600.webp" srcset="assets/img/emi-accoglienza-800.webp 800w, assets/img/emi-accoglienza-1600.webp 1600w, assets/img/emi-accoglienza-2400.webp 2400w" sizes="(min-width: 900px) 40vw, 90vw" width="5766" height="3788" alt="Emi sorride a braccia aperte nello studio luminoso" loading="lazy" decoding="async" />
+        </figure>
+        <img class="bollo faq-cta__bollo" src="assets/brand/bollo-spirale-ambra.svg" width="296" height="356" alt="" loading="lazy" decoding="async" />
+      </div>
       <div class="flow" data-reveal>
         <p class="eyebrow">Hai ancora un dubbio?</p>
         <h2 id="cta-title">Chiedimelo <em>direttamente</em>.</h2>
@@ -326,6 +331,7 @@
       </div>
     </div>
   </section>
+  </div>
 
 </main>
 

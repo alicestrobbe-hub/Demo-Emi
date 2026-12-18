@@ -271,4 +271,38 @@
       loadMap(box);
     });
   });
+  /* ---------- FAQ: apertura e chiusura morbide delle domande (<details>) ----------
+     Senza JS o con "riduci movimento" si aprono e chiudono di scatto come prima. */
+  document.querySelectorAll("details.faq__item").forEach((item) => {
+    const summary = item.querySelector("summary");
+    const answer = item.querySelector(".faq__answer");
+    if (!summary || !answer || reduced || !answer.animate) return;
+    let anim = null;
+    const PAD = parseFloat(getComputedStyle(answer).paddingBottom) || 0;
+
+    // anima altezza, spazio sotto e opacità dallo stato attuale a quello finale
+    function run(open, done) {
+      const from = { height: `${answer.getBoundingClientRect().height}px`, paddingBottom: getComputedStyle(answer).paddingBottom, opacity: getComputedStyle(answer).opacity };
+      if (anim) anim.cancel();
+      const full = answer.scrollHeight - parseFloat(getComputedStyle(answer).paddingBottom) + PAD;
+      const to = open ? { height: `${full}px`, paddingBottom: `${PAD}px`, opacity: 1 } : { height: "0px", paddingBottom: "0px", opacity: 0 };
+      answer.style.overflow = "hidden";
+      anim = answer.animate([from, to], { duration: Math.min(560, 280 + full * 0.35), easing: "cubic-bezier(0.22, 1, 0.36, 1)" });
+      anim.onfinish = () => { anim = null; answer.style.overflow = ""; done && done(); };
+    }
+
+    summary.addEventListener("click", (e) => {
+      e.preventDefault();
+      if (item.open && !item.classList.contains("is-closing")) {
+        item.classList.add("is-closing");
+        run(false, () => { item.open = false; item.classList.remove("is-closing"); });
+      } else {
+        const wasOpen = item.open; // riaperta a metà chiusura: riparte da dove si trova
+        item.classList.remove("is-closing");
+        if (!wasOpen) { item.open = true; answer.style.height = "0px"; answer.style.paddingBottom = "0px"; answer.style.opacity = "0"; }
+        run(true);
+        answer.style.height = answer.style.paddingBottom = answer.style.opacity = "";
+      }
+    });
+  });
 })();

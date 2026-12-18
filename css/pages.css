@@ -79,11 +79,88 @@
 }
 
 /* ---------- METODO ---------- */
-.principle { border-radius: var(--r-card); padding: 14px 14px 32px; display: flex; flex-direction: column; }
-.principle .photo { border-radius: calc(var(--r-card) - 10px); }
-.principle__num { font-family: var(--ff-serif); font-style: italic; font-size: 1.5rem; margin: 22px 14px 4px; opacity: 0.7; }
-.principle h3 { margin: 0 14px; }
-.principle p:last-child { margin: 12px 14px 0; color: var(--text-soft); }
+/* 5 principi: vetrina automatica (js/principles.js).
+   Foto che cambia in dissolvenza + elenco: il principio attivo è aperto su un fondo colorato tenue,
+   gli altri mostrano solo numero e titolo e si aprono con un clic. La sottile linea in basso
+   nella voce attiva indica quando si passa alla successiva. */
+.principles { display: grid; gap: clamp(20px, 2vw, 40px); }
+@media (min-width: 900px) {
+  .principles { grid-template-columns: 0.9fr 1fr; align-items: center; gap: clamp(40px, 5vw, 96px); }
+}
+
+.principles__media {
+  position: relative; display: grid;
+  border-radius: var(--r-card); overflow: hidden;
+  aspect-ratio: 4 / 3; background: var(--panna-scura);
+  isolation: isolate;
+}
+@media (min-width: 900px) { .principles__media { aspect-ratio: 1 / 1; max-height: min(72svh, 620px); width: 100%; } }
+.principles__photo { grid-area: 1 / 1; margin: 0; opacity: 0; transition: opacity 900ms var(--ease); overflow: hidden; }
+.principles__photo img:not(.bollo) { width: 100%; height: 100%; object-fit: cover; }
+.principles__photo.is-active { opacity: 1; z-index: 1; }
+/* leggero zoom lento sulla foto attiva */
+.principles__photo > img { transition: scale 6s linear; scale: 1.06; }
+.principles__photo.is-active > img { scale: 1; }
+.principles__photo.frame-right > img { transform-origin: 92% 62%; }
+
+.principles__list { list-style: none; margin: 0; padding: 0; counter-reset: none; }
+.principles__item {
+  position: relative;
+  border-radius: var(--r-sm);
+  border-top: 1px solid var(--line);
+  transition: background var(--t-med) var(--ease), border-color var(--t-med) var(--ease);
+}
+.principles__item:last-child { border-bottom: 1px solid var(--line); }
+.principles__item.is-active { background: var(--c, var(--panna)); border-color: transparent; }
+.principles__item.is-active + .principles__item { border-top-color: transparent; }
+.principles__item.is-active:last-child { border-bottom-color: transparent; }
+
+.principles__item h3 { margin: 0; font: inherit; }
+.principles__head {
+  width: 100%; display: flex; align-items: baseline; gap: 16px;
+  padding: clamp(14px, 1.6svh, 20px) clamp(14px, 1.6vw, 24px);
+  background: none; border: 0; color: inherit; text-align: left; cursor: pointer;
+}
+.principles__num { flex: none; min-width: 1.8em; font-family: var(--ff-serif); font-style: italic; font-size: 1.25rem; opacity: 0.6; }
+.principles__title {
+  font-family: var(--ff-serif); font-size: clamp(1.45rem, 1.1rem + 1vw, 2.1rem); line-height: 1.1;
+  opacity: 0.55; transition: opacity var(--t-med) var(--ease);
+}
+.principles__head:hover .principles__title, .principles__item.is-active .principles__title { opacity: 1; }
+.principles__head:focus-visible { outline-offset: -3px; border-radius: var(--r-sm); }
+
+/* apertura morbida del testo */
+.principles__body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 600ms var(--ease); }
+.principles__body > div { overflow: hidden; }
+.principles__body p {
+  padding: 0 clamp(14px, 1.6vw, 24px) clamp(18px, 2.4svh, 26px) calc(clamp(14px, 1.6vw, 24px) + 1.8em * 1.25 + 16px);
+  max-width: 52ch; color: var(--text-soft);
+  opacity: 0; transition: opacity 400ms var(--ease);
+}
+.principles__item.is-active .principles__body { grid-template-rows: 1fr; }
+.principles__item.is-active .principles__body p { opacity: 1; transition-delay: 150ms; }
+
+/* linea del tempo nella voce attiva */
+.principles__timer {
+  position: absolute; left: clamp(14px, 1.6vw, 24px); right: clamp(14px, 1.6vw, 24px); bottom: 10px;
+  height: 2px; border-radius: 2px; background: color-mix(in srgb, var(--cioccolato) 10%, transparent);
+  overflow: hidden; opacity: 0; transition: opacity var(--t-med);
+}
+.principles__timer::after { content: ""; position: absolute; inset: 0; background: var(--cioccolato); opacity: 0.55; transform: scaleX(0); transform-origin: left; }
+.principles.is-auto .principles__item.is-active .principles__timer { opacity: 1; }
+.principles.is-auto .principles__item.is-active .principles__timer::after { animation: principle-timer var(--principle-delay, 6s) linear forwards; }
+.principles.is-paused .principles__timer::after { animation-play-state: paused !important; }
+@keyframes principle-timer { to { transform: scaleX(1); } }
+
+/* senza JS: tutti i testi aperti */
+html:not(.js) .principles__body { grid-template-rows: 1fr; }
+html:not(.js) .principles__body p { opacity: 1; }
+
+@media (max-width: 899px) {
+  .principles__title { font-size: 1.35rem; }
+  .principles__num { font-size: 1.1rem; }
+  .principles__body p { padding-left: clamp(14px, 1.6vw, 24px); }
+}
 
 .signature { font-family: var(--ff-serif); font-size: 2.6rem; line-height: 1; }
 @media (min-width: 900px) { .split--story { grid-template-columns: 0.85fr 1fr; } }
@@ -219,6 +296,34 @@
 @media (max-width: 699px) { .thero__bollo { --bollo-w: 84px; top: -18px; translate: none; } .thero .bollo-host h1 { padding-right: 72px; } }
 
 /* ---------- FAQ ---------- */
+/* faq: titolo, domande e chiusura su un unico fondo panna con velature menta (in alto e a metà)
+   e arancio (verso il fondo, dietro la foto di Emi). Niente blocchi di colore pieni. */
+.faq-flow {
+  position: relative; overflow: hidden;
+  color: var(--cioccolato);
+  background:
+    radial-gradient(46% 16% at 98% 6%, color-mix(in srgb, var(--menta) 80%, transparent), transparent),
+    radial-gradient(50% 18% at 0% 44%, color-mix(in srgb, var(--menta) 60%, transparent), transparent),
+    radial-gradient(56% 18% at 4% 84%, color-mix(in srgb, var(--terracotta) 36%, transparent), transparent),
+    radial-gradient(60% 18% at 96% 100%, color-mix(in srgb, var(--ambra) 50%, transparent), transparent),
+    var(--panna);
+}
+.faq-flow > section { background: none; }
+.faq-flow > .section + .faq-cta { padding-top: clamp(24px, 3vw, 56px); }
+.faq-cta .split { align-items: center; }
+.faq-cta__media { max-width: 440px; width: 100%; justify-self: center; }
+.faq-cta__bollo { --bollo-w: clamp(84px, 2rem + 5vw, 132px); left: clamp(-56px, -3.5vw, -20px); bottom: 12%; --bollo-r: -10deg; }
+.frame-accoglienza img:not(.bollo) { object-position: 37% 50%; } /* Emi è a sinistra del centro: resta sotto la cima dell'arco */
+@media (min-width: 900px) {
+  .faq-cta .split { grid-template-columns: 0.85fr 1fr; }
+}
+@media (max-width: 899px) {
+  .faq-cta__media { max-width: 320px; }
+  .faq-cta .flow { text-align: center; }
+  .faq-cta .eyebrow { justify-content: center; }
+  .faq-cta .btn-row { justify-content: center; }
+}
+
 .faq-layout { display: grid; gap: 40px; }
 .faq-nav ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .faq-nav a {
@@ -241,11 +346,30 @@
 }
 .filters button[aria-pressed="true"] { background: var(--cioccolato); border-color: var(--cioccolato); color: var(--panna); }
 .filters__status { margin-left: auto; }
+/* journal: titolo, articoli e "Vuoi leggere i prossimi per prima?" su un unico fondo.
+   Velature menta in alto e ai lati, arancio verso il fondo,
+   come le recensioni della home: niente blocchi di colore pieni, nessuno stacco tra le due sezioni. */
+.journal-flow {
+  position: relative; overflow: hidden;
+  color: var(--cioccolato);
+  background:
+    radial-gradient(50% 22% at 96% 10%, color-mix(in srgb, var(--menta) 85%, transparent), transparent),
+    radial-gradient(55% 22% at 0% 42%, color-mix(in srgb, var(--menta) 65%, transparent), transparent),
+    radial-gradient(60% 24% at 96% 74%, color-mix(in srgb, var(--terracotta) 40%, transparent), transparent),
+    radial-gradient(65% 24% at 6% 100%, color-mix(in srgb, var(--ambra) 55%, transparent), transparent),
+    var(--panna);
+}
+.journal-flow > section { background: none; }
+/* le due sezioni sono una sola: meno spazio tra articoli e invito */
+.journal-flow > .section + .journal-flow__cta { padding-top: clamp(16px, 2vw, 40px); }
+.journal-flow__cta .btn--primary { box-shadow: 0 14px 30px -16px rgb(var(--scrim) / 0.5); }
+
 .tile[hidden] { display: none; }
 .tile .tag-esempio { font-size: 0.6875rem; }
 
 /* ---------- CONTATTI ---------- */
-.contact-page { padding: calc(var(--nav-h) + clamp(40px, 6vw, 88px)) 0 var(--space-section); background: var(--panna); }
+.contact-page { padding: calc(var(--nav-h) + clamp(40px, 6vw, 88px)) 0 var(--space-section); }
+.contact-page:not([class*="bg-"]) { background: var(--panna); }
 .contact-page__grid { display: grid; gap: var(--space-block); }
 .contact-page__intro > * + * { margin-top: 22px; }
 .contact-page__photo-wrap { max-width: 420px; margin-top: 56px !important; }
@@ -327,6 +451,57 @@
 .phero--arch .phero__media .arch-deco { max-width: 520px; margin-inline: auto; width: 100%; }
 .metodo__payoff { bottom: 14%; }
 @media (max-width: 959px) { .phero--arch .phero__media .arch-deco { width: calc(100% - 16px); max-width: 504px; margin: 16px auto 0; } }
+
+/* ---------- COMMUNITY: hero più ricca ---------- */
+/* attività a pillole sulla foto */
+.hero__chips { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.hero__chips li {
+  padding: 7px 14px; border-radius: var(--r-pill);
+  font-size: 0.875rem; font-weight: 500;
+  background: color-mix(in srgb, var(--panna) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--panna) 32%, transparent);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+.hero__chips li:first-child { background: var(--menta); border-color: var(--menta); color: var(--cioccolato); }
+
+/* foto "polaroid" a destra, solo su schermi larghi */
+.hero__polaroids { display: none; }
+@media (min-width: 1024px) {
+  .hero__content--community { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 48px; }
+  .hero__content--community .hero__copy > * + * { margin-top: 20px; }
+  .hero__polaroids { display: block; position: relative; width: clamp(300px, 26vw, 400px); height: clamp(330px, 30vw, 440px); margin-bottom: 8px; }
+  .polaroid {
+    position: absolute; margin: 0;
+    padding: 10px 10px 0; background: var(--panna); color: var(--cioccolato);
+    border-radius: 6px;
+    box-shadow: 0 24px 48px -18px rgb(var(--scrim) / 0.6);
+  }
+  .polaroid img { display: block; width: 100%; object-fit: cover; border-radius: 3px; }
+  .polaroid figcaption { font-family: var(--ff-serif); font-style: italic; font-size: 1.2rem; text-align: center; padding: 8px 4px 10px; }
+  .polaroid--a { width: 56%; top: 0; right: 0; rotate: 5deg; z-index: 2; }
+  .polaroid--a img { aspect-ratio: 4 / 5; object-position: 50% 30%; }
+  .polaroid--b { width: 62%; bottom: 0; left: 0; rotate: -6deg; z-index: 1; }
+  .polaroid--b img { aspect-ratio: 4 / 3; }
+  .hero__polaroids-bollo { --bollo-w: clamp(84px, 6.5vw, 108px); right: -10px; bottom: -6px; z-index: 3; --bollo-r: 10deg; }
+}
+@media (max-width: 1023px) {
+  .hero__content--community .hero__copy > * + * { margin-top: 14px; }
+}
+@media (max-width: 699px) {
+  .hero__chips { gap: 6px; }
+  .hero__chips li { padding: 5px 11px; font-size: 0.8125rem; }
+}
+
+/* sezione dopo la hero: panna con velature ambra, menta e terracotta */
+.community-intro {
+  background:
+    radial-gradient(42% 60% at 6% 20%, color-mix(in srgb, var(--ambra) 55%, transparent), transparent),
+    radial-gradient(40% 55% at 96% 40%, color-mix(in srgb, var(--menta) 65%, transparent), transparent),
+    radial-gradient(50% 50% at 70% 100%, color-mix(in srgb, var(--ambra) 45%, transparent), transparent),
+    radial-gradient(36% 46% at 20% 100%, color-mix(in srgb, var(--terracotta) 26%, transparent), transparent),
+    var(--panna);
+  color: var(--cioccolato);
+}
 
 /* ---------- Inquadrature foto (object-position) ---------- */
 /* hero home: agganciata al bordo superiore, su schermi larghi si taglia solo in basso (mai le teste) */
@@ -572,7 +747,7 @@
     --text-soft: var(--on-dark-soft); --line: var(--line-on-dark);
   }
   .phero:has(.phero__text.bg-mattone) { --tint: var(--mattone); }
-  .phero:has(.phero__text.bg-menta) { --tag: var(--menta); }
+  .phero:has(.phero__text--menta) { --tag: var(--menta); }
   .phero:has(.phero__text.bg-terracotta-soft) { --tag: var(--terracotta); }
 
   .phero .phero__media { position: absolute; z-index: -2; inset: var(--nav-h) 0 auto; height: calc(var(--photo-h) - var(--nav-h) * 0.7); min-height: 0; }

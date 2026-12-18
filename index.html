@@ -157,7 +157,7 @@
   </aside>
 
   <!-- ENERGIA -->
-  <section class="section bg-panna" aria-labelledby="energia-title">
+  <section class="section bg-soft bg-soft--ambra" aria-labelledby="energia-title">
     <div class="container split">
       <div class="bollo-host" data-reveal>
       <figure class="photo ratio-1x1 frame-studio">
@@ -239,7 +239,7 @@
   </section>
 
   <!-- PERCORSI (anteprima, senza prezzi) -->
-  <section class="section bg-panna" aria-labelledby="percorsi-title">
+  <section class="section bg-soft bg-soft--flip" aria-labelledby="percorsi-title">
     <div class="container">
       <header class="section-head section-head--row" data-reveal>
         <div class="flow">
@@ -328,49 +328,100 @@
     </div>
   </div>
 
-  <!-- TESTIMONIANZE (DI ESEMPIO: sostituire con recensioni vere, con il consenso delle clienti) -->
-  <section class="section bg-menta quotes" aria-labelledby="quotes-title">
-    <div class="container container--narrow">
-      <header class="section-head section-head--center" data-reveal>
-        <p class="eyebrow">Dicono di noi</p>
-        <h2 id="quotes-title">Le parole di chi si allena <em>con noi</em>.</h2>
-      </header>
-      <div class="slider" data-slider data-reveal>
-        <div class="slider__track" data-slider-track tabindex="0" role="region" aria-label="Testimonianze, usa le frecce per scorrere">
-          <figure class="slider__item">
-            <span class="tag-esempio">Testimonianza di esempio</span>
-            <blockquote>«Per la prima volta mi sono allenata senza sentirmi osservata, ma seguita.»</blockquote>
-            <figcaption>Testo segnaposto: qui andrà una recensione vera</figcaption>
-          </figure>
-          <figure class="slider__item">
-            <span class="tag-esempio">Testimonianza di esempio</span>
-            <blockquote>«In cinque Emi ha tempo per ognuna: corregge, spiega, ti fa ridere.»</blockquote>
-            <figcaption>Testo segnaposto: qui andrà una recensione vera</figcaption>
-          </figure>
-          <figure class="slider__item">
-            <span class="tag-esempio">Testimonianza di esempio</span>
-            <blockquote>«Sono arrivata da sola, adesso ho un gruppo con cui allenarmi e uscire.»</blockquote>
-            <figcaption>Testo segnaposto: qui andrà una recensione vera</figcaption>
-          </figure>
-          <figure class="slider__item">
-            <span class="tag-esempio">Testimonianza di esempio</span>
-            <blockquote>«Dopo tre mesi mi muovo meglio e ho meno fastidi alla schiena.»</blockquote>
-            <figcaption>Testo segnaposto: qui andrà una recensione vera</figcaption>
-          </figure>
-          <figure class="slider__item">
-            <span class="tag-esempio">Testimonianza di esempio</span>
-            <blockquote>«L'ora della settimana che non salto mai, anche quando sono stanca.»</blockquote>
-            <figcaption>Testo segnaposto: qui andrà una recensione vera</figcaption>
-          </figure>
-        </div>
-        <div class="slider__controls">
-          <button type="button" class="slider__btn" data-slider-prev aria-label="Testimonianza precedente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
-          <p class="slider__count" data-slider-count aria-live="polite">1 di 5</p>
-          <button type="button" class="slider__btn" data-slider-next aria-label="Testimonianza successiva"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-          <div class="slider__progress"><span data-slider-bar></span></div>
+  <!-- RECENSIONI
+       Per ora sono DI ESEMPIO (nomi, testi, voto e numero sono segnaposto).
+       Quando colleghiamo il profilo Google Business le card verranno riempite dalle recensioni vere:
+       stessa struttura di <article class="review">, il riepilogo in [data-reviews-score] / [data-reviews-total]. -->
+  <section class="section reviews" aria-labelledby="reviews-title">
+    <div class="container">
+      <div class="reviews__head">
+        <header class="section-head" data-reveal>
+          <p class="eyebrow">Dicono di noi</p>
+          <h2 id="reviews-title">Le parole di chi si allena <em>con noi</em>.</h2>
+        </header>
+        <div class="reviews__score" data-reveal>
+          <p class="reviews__num" data-reviews-score>5,0</p>
+          <div class="reviews__score-text">
+            <span class="stars" role="img" aria-label="5 stelle su 5"><svg viewBox="0 0 120 22" aria-hidden="true"><use href="#stelle-5"/></svg></span>
+            <p>Media su <span class="google-word"><span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span></span> · <span data-reviews-total>00</span> recensioni</p>
+          </div>
         </div>
       </div>
-      <p class="quotes__google"><a class="link-arrow" href="https://www.google.com/maps/search/?api=1&amp;query=Emi+Body+Movement+Bolzano" target="_blank" rel="noopener">Leggi le recensioni su Google</a></p>
+    </div>
+
+    <!-- stella riutilizzata in tutte le card -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+      <defs>
+        <path id="stella" d="M11 1.2l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L11 16l-5.9 3.3 1.3-6.6L1.5 8.1l6.6-.8z"/>
+        <g id="stelle-5" fill="currentColor"><use href="#stella"/><use href="#stella" x="24.5"/><use href="#stella" x="49"/><use href="#stella" x="73.5"/><use href="#stella" x="98"/></g>
+      </defs>
+    </svg>
+
+    <!-- carosello automatico e infinito (js/reviews-carousel.js): la card al centro è a fuoco,
+         le altre rimpicciolite; clic su una card laterale o swipe per spostarsi -->
+    <div class="reviews__carousel" data-reviews-carousel data-reveal>
+      <div class="reviews__stage" data-reviews-stage tabindex="0" role="region" aria-roledescription="carosello" aria-label="Recensioni: usa le frecce della tastiera o tocca una card per spostarti">
+        <article class="review">
+          <div class="review__top">
+            <span class="stars" role="img" aria-label="5 stelle su 5"><svg viewBox="0 0 120 22" aria-hidden="true"><use href="#stelle-5"/></svg></span>
+            <span class="tag-esempio">Esempio</span>
+          </div>
+          <blockquote class="review__text"><p>Per la prima volta mi sono allenata senza sentirmi osservata, ma seguita. Emi ti corregge con una gentilezza che ti fa venire voglia di tornare.</p></blockquote>
+          <footer class="review__who">
+            <span class="review__avatar" aria-hidden="true">G</span>
+            <p><span class="review__name">Giulia M.</span><span class="review__meta">Google · 2 settimane fa</span></p>
+          </footer>
+        </article>
+        <article class="review">
+          <div class="review__top">
+            <span class="stars" role="img" aria-label="5 stelle su 5"><svg viewBox="0 0 120 22" aria-hidden="true"><use href="#stelle-5"/></svg></span>
+            <span class="tag-esempio">Esempio</span>
+          </div>
+          <blockquote class="review__text"><p>In cinque Emi ha tempo per ognuna: corregge, spiega il perché di ogni esercizio, ti fa ridere.</p></blockquote>
+          <footer class="review__who">
+            <span class="review__avatar" aria-hidden="true">S</span>
+            <p><span class="review__name">Sara P.</span><span class="review__meta">Google · 1 mese fa</span></p>
+          </footer>
+        </article>
+        <article class="review">
+          <div class="review__top">
+            <span class="stars" role="img" aria-label="5 stelle su 5"><svg viewBox="0 0 120 22" aria-hidden="true"><use href="#stelle-5"/></svg></span>
+            <span class="tag-esempio">Esempio</span>
+          </div>
+          <blockquote class="review__text"><p>Sono arrivata da sola, senza conoscere nessuno. Adesso ho un gruppo con cui allenarmi, andare sui pattini e fare brunch la domenica.</p></blockquote>
+          <footer class="review__who">
+            <span class="review__avatar" aria-hidden="true">L</span>
+            <p><span class="review__name">Laura B.</span><span class="review__meta">Google · 1 mese fa</span></p>
+          </footer>
+        </article>
+        <article class="review">
+          <div class="review__top">
+            <span class="stars" role="img" aria-label="5 stelle su 5"><svg viewBox="0 0 120 22" aria-hidden="true"><use href="#stelle-5"/></svg></span>
+            <span class="tag-esempio">Esempio</span>
+          </div>
+          <blockquote class="review__text"><p>Dopo tre mesi mi muovo meglio e ho molti meno fastidi alla schiena.</p></blockquote>
+          <footer class="review__who">
+            <span class="review__avatar" aria-hidden="true">M</span>
+            <p><span class="review__name">Martina R.</span><span class="review__meta">Google · 2 mesi fa</span></p>
+          </footer>
+        </article>
+        <article class="review">
+          <div class="review__top">
+            <span class="stars" role="img" aria-label="5 stelle su 5"><svg viewBox="0 0 120 22" aria-hidden="true"><use href="#stelle-5"/></svg></span>
+            <span class="tag-esempio">Esempio</span>
+          </div>
+          <blockquote class="review__text"><p>L'ora della settimana che non salto mai, anche quando sono stanca. Esco sempre con più energia di quando sono entrata.</p></blockquote>
+          <footer class="review__who">
+            <span class="review__avatar" aria-hidden="true">E</span>
+            <p><span class="review__name">Elena T.</span><span class="review__meta">Google · 3 mesi fa</span></p>
+          </footer>
+        </article>
+      </div>
+    </div>
+
+    <div class="container reviews__foot" data-reveal>
+      <a class="btn btn--google" href="https://www.google.com/maps/search/?api=1&amp;query=Emi+Body+Movement+Bolzano" target="_blank" rel="noopener">Leggi tutte su <span class="google-word"><span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span></span></a>
+      <p class="small">Ti alleni già con noi? <a href="https://www.google.com/maps/search/?api=1&amp;query=Emi+Body+Movement+Bolzano" target="_blank" rel="noopener">Lascia la tua recensione</a></p>
     </div>
   </section>
 
@@ -544,6 +595,7 @@
 <script src="js/chrome.js" defer></script>
 <script src="js/reveal.js" defer></script>
 <script src="js/ui.js" defer></script>
+<script src="js/reviews-carousel.js" defer></script>
 <script src="js/scrollbar.js" defer></script>
 <!-- @end scripts -->
 <!-- @include form-scripts -->

@@ -90,7 +90,7 @@
 <main id="main">
 
   <section class="phero phero--reverse phero--peek" aria-labelledby="hero-title">
-    <div class="phero__text bg-menta">
+    <div class="phero__text bg-panna phero__text--menta">
       <p class="eyebrow">Il metodo</p>
       <h1 id="hero-title">Un allenamento che parte da <em>te</em>.</h1>
       <!-- TESTO PROVVISORIO -->
@@ -106,7 +106,7 @@
     </div>
   </section>
 
-  <!-- 5 PRINCIPI (slider con frecce e barra di avanzamento) -->
+  <!-- 5 PRINCIPI (vetrina automatica: si cambia da sola, clic sui titoli per scegliere) -->
   <section class="section section--peek bg-panna-scura" id="principi" aria-labelledby="principi-title">
     <div class="container">
       <!-- niente data-reveal sul titolo: si deve vedere subito sotto la hero -->
@@ -115,56 +115,65 @@
         <h2 id="principi-title">Cosa rende diverso <em>ogni allenamento</em>.</h2>
       </header>
     </div>
-    <div class="slider slider--bleed" data-slider data-reveal>
-      <div class="slider__track" data-slider-track tabindex="0" role="region" aria-label="I cinque principi del metodo, scorri per vederli tutti">
-        <article class="slider__item principle bg-panna">
-          <figure class="photo ratio-4x5"><img src="assets/img/dettaglio-tecnica-1-1600.webp" srcset="assets/img/dettaglio-tecnica-1-800.webp 800w, assets/img/dettaglio-tecnica-1-1600.webp 1600w, assets/img/dettaglio-tecnica-1-2400.webp 2400w" sizes="(min-width: 900px) 420px, 84vw" width="6048" height="4024" alt="Mani appoggiate su due blocchi in sughero durante un esercizio di mobilità" loading="lazy" decoding="async" /></figure>
-          <p class="principle__num">01</p>
-          <h3>Piccoli gruppi</h3>
-          <!-- TESTO PROVVISORIO -->
-          <p>Al massimo cinque persone per lezione. Abbastanza per l'energia del gruppo, poche per non perdere di vista nessuna.</p>
-        </article>
-        <article class="slider__item principle bg-ambra-soft">
-          <figure class="photo ratio-4x5"><img src="assets/img/allenamento-postura-1600.webp" srcset="assets/img/allenamento-postura-800.webp 800w, assets/img/allenamento-postura-1600.webp 1600w, assets/img/allenamento-postura-2400.webp 2400w" sizes="(min-width: 900px) 420px, 84vw" width="5700" height="3792" alt="Emi accompagna un'allieva in uno squat al muro guidandole il braccio" loading="lazy" decoding="async" /></figure>
-          <p class="principle__num">02</p>
-          <h3>Su misura</h3>
-          <!-- TESTO PROVVISORIO -->
-          <p>Stesso allenamento, versioni diverse: adatto esercizi, carichi e ritmo a chi sei e a come stai quel giorno.</p>
-        </article>
-        <article class="slider__item principle bg-terracotta-soft">
-          <figure class="photo ratio-4x5 frame-left"><img src="assets/img/gruppo-spiegazione-1600.webp" srcset="assets/img/gruppo-spiegazione-800.webp 800w, assets/img/gruppo-spiegazione-1600.webp 1600w, assets/img/gruppo-spiegazione-2400.webp 2400w" sizes="(min-width: 900px) 420px, 84vw" width="5818" height="3871" alt="Emi spiega un movimento della spalla a due allieve che la ascoltano" loading="lazy" decoding="async" /></figure>
-          <p class="principle__num">03</p>
-          <h3>Attenzione alla singola persona</h3>
-          <!-- TESTO PROVVISORIO -->
-          <p>Ti guardo muoverti, ti correggo con le mani e con le parole, e ti spiego il perché di ogni esercizio.</p>
-        </article>
-        <article class="slider__item principle bg-menta">
-          <figure class="photo ratio-4x5"><img src="assets/img/galleria-08-1600.webp" srcset="assets/img/galleria-08-800.webp 800w, assets/img/galleria-08-1600.webp 1600w, assets/img/galleria-08-2400.webp 2400w" sizes="(min-width: 900px) 420px, 84vw" width="6048" height="4024" alt="Il gruppo applaude e ride alla fine di un esercizio" loading="lazy" decoding="async" /></figure>
-          <p class="principle__num">04</p>
-          <h3>Un gruppo in cui sentirti a tuo agio</h3>
-          <!-- TESTO PROVVISORIO -->
-          <p>Niente giudizi e niente gare. Solo donne che si allenano insieme, si incoraggiano e si ritrovano volentieri.</p>
-        </article>
-        <article class="slider__item principle bg-panna">
-          <figure class="photo ratio-4x5 frame-right"><img src="assets/img/evento-roller-1-1440.webp" srcset="assets/img/evento-roller-1-800.webp 800w, assets/img/evento-roller-1-1440.webp 1440w" sizes="(min-width: 900px) 420px, 84vw" width="1440" height="1920" alt="Ragazze sui pattini saltano di gioia tenendosi per mano lungo la ciclabile di Bolzano, con le montagne sullo sfondo" loading="lazy" decoding="async" /></figure>
-          <p class="principle__num">05</p>
-          <h3>Esperienze fuori dalla sala</h3>
-          <!-- TESTO PROVVISORIO -->
-          <p>Pattini, escursioni, viaggi: il movimento continua fuori, insieme. Perché stare bene è anche questo.</p>
-        </article>
-      </div>
-      <div class="container">
-        <div class="slider__controls">
-          <div class="slider__progress"><span data-slider-bar></span></div>
-          <button type="button" class="slider__btn" data-slider-prev aria-label="Principio precedente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
-          <button type="button" class="slider__btn" data-slider-next aria-label="Principio successivo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    <!-- vetrina automatica (js/principles.js): foto a sinistra che cambia in dissolvenza,
+         elenco a destra con il principio attivo aperto; clic su un titolo per sceglierlo -->
+    <div class="container">
+      <div class="principles" data-principles data-reveal>
+        <div class="principles__media">
+          <figure class="principles__photo is-active" data-principle-photo><img src="assets/img/dettaglio-tecnica-1-1600.webp" srcset="assets/img/dettaglio-tecnica-1-800.webp 800w, assets/img/dettaglio-tecnica-1-1600.webp 1600w, assets/img/dettaglio-tecnica-1-2400.webp 2400w" sizes="(min-width: 900px) 48vw, 100vw" width="6048" height="4024" alt="Mani appoggiate su due blocchi in sughero durante un esercizio di mobilità" loading="lazy" decoding="async" /></figure>
+          <figure class="principles__photo" data-principle-photo><img src="assets/img/allenamento-postura-1600.webp" srcset="assets/img/allenamento-postura-800.webp 800w, assets/img/allenamento-postura-1600.webp 1600w, assets/img/allenamento-postura-2400.webp 2400w" sizes="(min-width: 900px) 48vw, 100vw" width="5700" height="3792" alt="Emi accompagna un'allieva in uno squat al muro guidandole il braccio" loading="lazy" decoding="async" /></figure>
+          <figure class="principles__photo frame-left" data-principle-photo><img src="assets/img/gruppo-spiegazione-1600.webp" srcset="assets/img/gruppo-spiegazione-800.webp 800w, assets/img/gruppo-spiegazione-1600.webp 1600w, assets/img/gruppo-spiegazione-2400.webp 2400w" sizes="(min-width: 900px) 48vw, 100vw" width="5818" height="3871" alt="Emi spiega un movimento della spalla a due allieve che la ascoltano" loading="lazy" decoding="async" /></figure>
+          <figure class="principles__photo" data-principle-photo><img src="assets/img/galleria-08-1600.webp" srcset="assets/img/galleria-08-800.webp 800w, assets/img/galleria-08-1600.webp 1600w, assets/img/galleria-08-2400.webp 2400w" sizes="(min-width: 900px) 48vw, 100vw" width="6048" height="4024" alt="Il gruppo applaude e ride alla fine di un esercizio" loading="lazy" decoding="async" /></figure>
+          <figure class="principles__photo frame-right" data-principle-photo><img src="assets/img/evento-roller-1-1440.webp" srcset="assets/img/evento-roller-1-800.webp 800w, assets/img/evento-roller-1-1440.webp 1440w" sizes="(min-width: 900px) 48vw, 100vw" width="1440" height="1920" alt="Ragazze sui pattini saltano di gioia tenendosi per mano lungo la ciclabile di Bolzano, con le montagne sullo sfondo" loading="lazy" decoding="async" /></figure>
         </div>
+        <ol class="principles__list">
+        <li class="principles__item is-active" style="--c: var(--ambra-soft)" data-principle>
+          <h3><button type="button" class="principles__head" aria-expanded="true" aria-controls="principio-1"><span class="principles__num">01</span><span class="principles__title">Piccoli gruppi</span></button></h3>
+          <div class="principles__body" id="principio-1"><div>
+            <!-- TESTO PROVVISORIO -->
+            <p>Al massimo cinque persone per lezione. Abbastanza per l'energia del gruppo, poche per non perdere di vista nessuna.</p>
+          </div></div>
+          <span class="principles__timer" aria-hidden="true"></span>
+        </li>
+        <li class="principles__item" style="--c: var(--terracotta-soft)" data-principle>
+          <h3><button type="button" class="principles__head" aria-expanded="false" aria-controls="principio-2"><span class="principles__num">02</span><span class="principles__title">Su misura</span></button></h3>
+          <div class="principles__body" id="principio-2"><div>
+            <!-- TESTO PROVVISORIO -->
+            <p>Stesso allenamento, versioni diverse: adatto esercizi, carichi e ritmo a chi sei e a come stai quel giorno.</p>
+          </div></div>
+          <span class="principles__timer" aria-hidden="true"></span>
+        </li>
+        <li class="principles__item" style="--c: var(--menta-soft)" data-principle>
+          <h3><button type="button" class="principles__head" aria-expanded="false" aria-controls="principio-3"><span class="principles__num">03</span><span class="principles__title">Attenzione alla singola persona</span></button></h3>
+          <div class="principles__body" id="principio-3"><div>
+            <!-- TESTO PROVVISORIO -->
+            <p>Ti guardo muoverti, ti correggo con le mani e con le parole, e ti spiego il perché di ogni esercizio.</p>
+          </div></div>
+          <span class="principles__timer" aria-hidden="true"></span>
+        </li>
+        <li class="principles__item" style="--c: var(--oliva-soft)" data-principle>
+          <h3><button type="button" class="principles__head" aria-expanded="false" aria-controls="principio-4"><span class="principles__num">04</span><span class="principles__title">Un gruppo in cui sentirti a tuo agio</span></button></h3>
+          <div class="principles__body" id="principio-4"><div>
+            <!-- TESTO PROVVISORIO -->
+            <p>Niente giudizi e niente gare. Solo donne che si allenano insieme, si incoraggiano e si ritrovano volentieri.</p>
+          </div></div>
+          <span class="principles__timer" aria-hidden="true"></span>
+        </li>
+        <li class="principles__item" style="--c: var(--ambra-soft)" data-principle>
+          <h3><button type="button" class="principles__head" aria-expanded="false" aria-controls="principio-5"><span class="principles__num">05</span><span class="principles__title">Esperienze fuori dalla sala</span></button></h3>
+          <div class="principles__body" id="principio-5"><div>
+            <!-- TESTO PROVVISORIO -->
+            <p>Pattini, escursioni, viaggi: il movimento continua fuori, insieme. Perché stare bene è anche questo.</p>
+          </div></div>
+          <span class="principles__timer" aria-hidden="true"></span>
+        </li>
+        </ol>
       </div>
     </div>
   </section>
 
   <!-- PREPARAZIONE A 360° (testo dal messaggio di Emi + montaggio video delle sue discipline) -->
-  <section class="section bg-panna" id="preparazione" aria-labelledby="prep-title">
+  <section class="section bg-soft bg-soft--ambra" id="preparazione" aria-labelledby="prep-title">
     <div class="container split prep">
       <div class="flow" data-reveal>
         <p class="eyebrow">Oltre il funzionale</p>
@@ -239,7 +248,7 @@
   </section>
 
   <!-- STORIA -->
-  <section class="section bg-panna" id="storia" aria-labelledby="storia-title">
+  <section class="section bg-soft bg-soft--terracotta bg-soft--flip" id="storia" aria-labelledby="storia-title">
     <div class="container split split--story">
       <div class="arch-deco" data-reveal>
       <figure class="photo photo--arch ratio-4x5 frame-left">
@@ -367,6 +376,7 @@
 <script src="js/chrome.js" defer></script>
 <script src="js/reveal.js" defer></script>
 <script src="js/ui.js" defer></script>
+<script src="js/principles.js" defer></script>
 <script src="js/scrollbar.js" defer></script>
 <!-- @end scripts -->
 </body>

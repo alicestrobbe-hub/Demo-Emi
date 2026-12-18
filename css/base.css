@@ -119,6 +119,21 @@ p { text-wrap: pretty; }
 .bg-ambra { background: var(--ambra); color: var(--on-color); --text-soft: var(--cioccolato); }
 .bg-terracotta { background: var(--terracotta); color: var(--on-color); --text-soft: var(--cioccolato); }
 .bg-oliva { background: var(--oliva); color: var(--on-color); --text-soft: var(--cioccolato); }
+/* sfumati: panna con due velature dei colori della palette (stessa lingua di recensioni, journal e faq).
+   Le velature restano lontane dai bordi in alto e in basso, così la sezione si attacca
+   senza stacchi alle sezioni panna vicine. --s1 è la velatura a destra in alto, --s2 a sinistra in basso;
+   con .bg-soft--flip si scambiano i lati. */
+.bg-soft {
+  --s1: var(--menta); --s2: var(--ambra); --sx: 97%;
+  color: var(--cioccolato);
+  background:
+    radial-gradient(44% 30% at var(--sx) 34%, color-mix(in srgb, var(--s1) 62%, transparent), transparent),
+    radial-gradient(50% 30% at calc(100% - var(--sx)) 68%, color-mix(in srgb, var(--s2) 46%, transparent), transparent),
+    var(--panna);
+}
+.bg-soft--flip { --sx: 3%; }
+.bg-soft--ambra { --s1: var(--ambra); --s2: var(--menta); }
+.bg-soft--terracotta { --s1: var(--terracotta); --s2: var(--ambra); }
 /* scuri: testo panna */
 .bg-mattone { background: var(--mattone); color: var(--on-accent); --text-soft: var(--on-dark-soft); --line: var(--line-on-dark); }
 .bg-cioccolato { background: var(--cioccolato); color: var(--on-accent); --text-soft: var(--on-dark-soft); --line: var(--line-on-dark); }

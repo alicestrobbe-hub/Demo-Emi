@@ -89,7 +89,10 @@
 
 <main id="main">
 
-  <section class="thero bg-panna" aria-labelledby="hero-title">
+  <!-- tutta la pagina (titolo, articoli e invito a seguirci) su un unico fondo panna
+       con velature menta e arancio sfumate (.journal-flow in pages.css) -->
+  <div class="journal-flow">
+  <section class="thero" aria-labelledby="hero-title">
     <div class="container bollo-host">
       <img class="bollo bollo--lg thero__bollo" src="assets/brand/bollo-figura-menta.svg" width="296" height="356" alt="" decoding="async" />
       <p class="eyebrow">Journal</p>
@@ -99,7 +102,7 @@
     </div>
   </section>
 
-  <section class="section section--flush-top bg-panna" aria-labelledby="articoli-title">
+  <section class="section section--flush-top" aria-labelledby="articoli-title">
     <div class="container">
       <h2 id="articoli-title" class="visually-hidden">Articoli</h2>
       <div class="filters" role="group" aria-label="Filtra per categoria" data-filters="#articoli">
@@ -140,7 +143,7 @@
     </div>
   </section>
 
-  <section class="section bg-terracotta" aria-labelledby="newsletter-title">
+  <section class="section journal-flow__cta" aria-labelledby="newsletter-title">
     <div class="container container--narrow intro-center flow" data-reveal>
       <h2 id="newsletter-title">Vuoi leggere i prossimi <em>per prima</em>?</h2>
       <p class="lead muted">Seguici su Instagram: ogni nuovo articolo lo condividiamo lì.</p>
@@ -149,6 +152,7 @@
       </div>
     </div>
   </section>
+  </div>
 
 </main>
 
