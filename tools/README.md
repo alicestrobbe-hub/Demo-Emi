@@ -17,7 +17,8 @@ cd tools && npm install        # una volta sola (installa sharp)
 
 - **Colori, font, angoli**: `css/tokens.css` (palette e font ufficiali delle linee guida: 7 colori, Instrument Serif e Instrument Sans).
 - **Logo, favicon, bolli**: `assets/brand/`. Quale bollo in quale sezione è spiegato in `css/base.css` (sezione "Bolli"); per un colore nuovo aggiungerlo in `brand-assets.js`.
-- **Numero WhatsApp, link "Accedi"**: `js/config.js`.
+- **Pulsanti "Prenota una prova", link "Accedi"**: `js/config.js`. Il numero di Emi non va sul sito (solo per le iscritte, nel gestionale): i pulsanti portano al form contatti.
+- **Welcome Benefit e Mese di prova**: sezione "Come si inizia" in `percorsi.html` (`#inizia`), banner in `index.html`, FAQ. Le regole vengono dal gestionale: se cambiano lì, cambiarle anche qui.
 - **Eventi in programma**: `js/eventi-data.js`.
 - **Prezzi**: blocco `<!-- PREZZI -->` in `percorsi.html` + `tools/partials/schema-business.html`.
 - **Banner promo in home**: classe `is-off` sull'elemento `.promo` in `index.html` per spegnerlo.

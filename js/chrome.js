@@ -1,13 +1,23 @@
-/* Nav, menu mobile e link presi da js/config.js (WhatsApp, Accedi) */
+/* Nav, menu mobile e link presi da js/config.js (Prenota una prova, Accedi) */
 (function chrome() {
   const cfg = window.EMI_CONFIG || {};
 
-  /* WhatsApp e Accedi */
-  const waUrl = `https://wa.me/${(cfg.whatsapp || "").replace(/\D/g, "")}?text=${encodeURIComponent(cfg.whatsappMessaggio || "")}`;
-  document.querySelectorAll("[data-wa]").forEach((a) => {
-    const custom = a.getAttribute("data-wa");
-    a.href = custom ? `https://wa.me/${(cfg.whatsapp || "").replace(/\D/g, "")}?text=${encodeURIComponent(custom)}` : waUrl;
-  });
+  /* "Prenota una prova" (data-prenota) e "Scrivimi" (data-scrivimi).
+     Il numero di Emi non è sul sito (solo per le iscritte, nel gestionale): i pulsanti portano al form.
+     Nell'HTML puntano a contatti.html?cerco=prova#parliamone, così funzionano anche senza JS.
+     Se la pagina ha già il form, si resta qui: si scorre al form e "Vorrei prenotare una prova" è già scelto.
+     Con cfg.prenotaUrl (es. la prenotazione online del gestionale) "Prenota" porta lì. */
+  const form = document.querySelector("#parliamone [data-lead-form]");
+  if (cfg.prenotaUrl) {
+    document.querySelectorAll("[data-prenota]").forEach((a) => (a.href = cfg.prenotaUrl));
+  } else if (form) {
+    document.querySelectorAll("[data-prenota], [data-scrivimi]").forEach((a) => {
+      a.setAttribute("href", "#parliamone"); // scorrimento morbido: lo fa lenis-init.js
+      if (a.hasAttribute("data-prenota")) {
+        a.addEventListener("click", () => { if (form.elements.cerco) form.elements.cerco.value = "Prenotare una prova"; });
+      }
+    });
+  }
   if (cfg.accediUrl) document.querySelectorAll("[data-accedi]").forEach((a) => (a.href = cfg.accediUrl));
 
   /* Link con una destinazione diversa su telefono (data-href-mobile), es. le carte dei percorsi in home */

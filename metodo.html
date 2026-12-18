@@ -4,13 +4,13 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Il metodo: allenamento su misura in piccoli gruppi a Bolzano | Emi Body Movement</title>
-<meta name="description" content="Il metodo di Emi Body Movement a Bolzano: una preparazione fisica a 360° in gruppi di massimo 5 persone, con programmazione che cambia ogni mese ed esercizi adattati al livello di ognuna." />
+<meta name="description" content="Il metodo di Emi Body Movement a Bolzano: una preparazione fisica a 360° in gruppi di massimo 4 persone, con programmazione che cambia ogni mese ed esercizi adattati al livello di ognuna." />
 <link rel="canonical" href="https://www.emibodymovement.it/metodo.html" />
 <meta property="og:type" content="website" />
 <meta property="og:locale" content="it_IT" />
 <meta property="og:site_name" content="Emi Body Movement" />
 <meta property="og:title" content="Il metodo | Emi Body Movement, Bolzano" />
-<meta property="og:description" content="Preparazione fisica a 360° in piccoli gruppi di massimo 5 persone: per sentirti più capace e sicura, in studio e fuori." />
+<meta property="og:description" content="Preparazione fisica a 360° in piccoli gruppi di massimo 4 persone: per sentirti più capace e sicura, in studio e fuori." />
 <meta property="og:url" content="https://www.emibodymovement.it/metodo.html" />
 <meta property="og:image" content="https://demo-emi.vercel.app/assets/img/og-emi.jpg" />
 <meta property="og:image:width" content="1200" />
@@ -18,9 +18,9 @@
 <meta property="og:image:alt" content="Emi Body Movement, Bolzano: Allenati ascoltandoti. Allenamento femminile in piccoli gruppi" />
 <meta name="twitter:card" content="summary_large_image" />
 <!-- @include head -->
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..600;1,400..600&family=Instrument+Serif:ital@0;1&display=swap" />
+<link rel="preload" href="assets/fonts/instrument-sans-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="assets/fonts/instrument-serif-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="css/fonts.css" />
 <link rel="stylesheet" href="css/tokens.css" />
 <link rel="stylesheet" href="css/base.css" />
 <link rel="stylesheet" href="css/components.css" />
@@ -53,10 +53,10 @@
       </ul>
     </nav>
     <div class="nav__right">
-      <a class="nav__icon" href="https://wa.me/?text=Ciao%20Emi%2C%20vorrei%20prenotare%20una%20prova%20gratuita!" data-wa target="_blank" rel="noopener" aria-label="Scrivi a Emi su WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.5L3.5 20.5l1.4-4.2A8.5 8.5 0 1 1 20.5 11.6z"/><path d="M9 8.6c.2-.5.6-.6.9-.6h.5c.2 0 .4.1.5.4l.7 1.6c.1.3 0 .5-.1.7l-.5.6c.5 1 1.3 1.8 2.3 2.3l.6-.5c.2-.2.5-.2.7-.1l1.6.7c.3.1.4.3.4.5v.5c0 .4-.2.7-.6.9-.9.4-2.3.3-4-.8a9 9 0 0 1-2.6-2.6c-1-1.6-1.1-3-.4-3.6z"/></svg></a>
+      <a class="nav__icon" href="contatti.html#parliamone" data-scrivimi aria-label="Scrivi a Emi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="m4.5 7.5 7.5 5.5 7.5-5.5"/></svg></a>
       <a class="nav__icon" href="https://www.instagram.com/emi_bodymovement/" target="_blank" rel="noopener" aria-label="Instagram di Emi Body Movement"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg></a>
-      <a class="nav__login" href="#accedi" data-accedi>Accedi</a>
-      <a class="btn btn--primary btn--sm nav__cta" href="https://wa.me/?text=Ciao%20Emi%2C%20vorrei%20prenotare%20una%20prova%20gratuita!" data-wa target="_blank" rel="noopener">Prenota<span class="nav__cta-extra"> una prova</span></a>
+      <a class="nav__login" href="https://emi-gestionale.vercel.app/login" data-accedi>Accedi</a>
+      <a class="btn btn--primary btn--sm nav__cta" href="contatti.html?cerco=prova#parliamone" data-prenota>Prenota<span class="nav__cta-extra"> una prova</span></a>
       <button class="nav__burger" type="button" aria-expanded="false" aria-controls="menu-mobile">
         <span class="visually-hidden" data-burger-label>Apri il menu</span>
         <span class="nav__burger-lines" aria-hidden="true"></span>
@@ -77,11 +77,11 @@
     </ul>
   </nav>
   <div class="menu__bottom">
-    <a class="btn btn--light" href="https://wa.me/?text=Ciao%20Emi%2C%20vorrei%20prenotare%20una%20prova%20gratuita!" data-wa target="_blank" rel="noopener">Prenota una prova</a>
+    <a class="btn btn--light" href="contatti.html?cerco=prova#parliamone" data-prenota>Prenota una prova</a>
     <div class="menu__social">
-      <a href="https://wa.me/?text=Ciao%20Emi%2C%20vorrei%20prenotare%20una%20prova%20gratuita!" data-wa target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.5L3.5 20.5l1.4-4.2A8.5 8.5 0 1 1 20.5 11.6z"/><path d="M9 8.6c.2-.5.6-.6.9-.6h.5c.2 0 .4.1.5.4l.7 1.6c.1.3 0 .5-.1.7l-.5.6c.5 1 1.3 1.8 2.3 2.3l.6-.5c.2-.2.5-.2.7-.1l1.6.7c.3.1.4.3.4.5v.5c0 .4-.2.7-.6.9-.9.4-2.3.3-4-.8a9 9 0 0 1-2.6-2.6c-1-1.6-1.1-3-.4-3.6z"/></svg> WhatsApp</a>
+      <a href="contatti.html#parliamone" data-scrivimi><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="m4.5 7.5 7.5 5.5 7.5-5.5"/></svg> Scrivimi</a>
       <a href="https://www.instagram.com/emi_bodymovement/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg> Instagram</a>
-      <a href="#accedi" data-accedi>Accedi all'area clienti</a>
+      <a href="https://emi-gestionale.vercel.app/login" data-accedi>Accedi all'area clienti</a>
     </div>
   </div>
 </div>
@@ -131,7 +131,7 @@
           <h3><button type="button" class="principles__head" aria-expanded="true" aria-controls="principio-1"><span class="principles__num">01</span><span class="principles__title">Piccoli gruppi</span></button></h3>
           <div class="principles__body" id="principio-1"><div>
             <!-- TESTO PROVVISORIO -->
-            <p>Al massimo cinque persone per lezione. Abbastanza per l'energia del gruppo, poche per non perdere di vista nessuna.</p>
+            <p>Al massimo quattro persone per lezione. Abbastanza per l'energia del gruppo, poche per non perdere di vista nessuna.</p>
           </div></div>
           <span class="principles__timer" aria-hidden="true"></span>
         </li>
@@ -293,7 +293,7 @@
         <p class="lead">Una, due o tre volte a settimana: scegli il ritmo che si adatta alla tua vita.</p>
         <div class="btn-row">
           <a class="btn btn--primary" href="percorsi.html">Vedi i percorsi</a>
-          <a class="btn btn--ghost" href="https://wa.me/?text=Ciao%20Emi%2C%20vorrei%20prenotare%20una%20prova%20gratuita!" data-wa target="_blank" rel="noopener">Prenota una prova</a>
+          <a class="btn btn--ghost" href="contatti.html?cerco=prova#parliamone" data-prenota>Prenota una prova</a>
         </div>
       </div>
     </div>
@@ -308,7 +308,7 @@
       <div class="footer__intro">
         <p class="footer__claim title">Allenati <em>ascoltandoti</em>.</p>
         <div class="btn-row">
-          <a class="btn btn--ambra" href="https://wa.me/?text=Ciao%20Emi%2C%20vorrei%20prenotare%20una%20prova%20gratuita!" data-wa target="_blank" rel="noopener">Prenota una prova</a>
+          <a class="btn btn--ambra" href="contatti.html?cerco=prova#parliamone" data-prenota>Prenota una prova</a>
           <a class="btn btn--ghost" href="contatti.html">Scrivimi</a>
         </div>
       </div>
@@ -331,9 +331,8 @@
         <h2 class="footer__h">Studio</h2>
         <ul>
           <li><address>Via Bivio 62/C<br />39100 Bolzano (BZ)</address></li>
-          <li><a href="https://wa.me/?text=Ciao%20Emi%2C%20vorrei%20prenotare%20una%20prova%20gratuita!" data-wa target="_blank" rel="noopener">WhatsApp</a></li>
           <li><a href="mailto:emibodymovement@gmail.com">emibodymovement@gmail.com</a></li>
-          <li><a href="#accedi" data-accedi>Accedi all'area clienti</a></li>
+          <li><a href="https://emi-gestionale.vercel.app/login" data-accedi>Accedi all'area clienti</a></li>
         </ul>
       </div>
       <div>
@@ -354,7 +353,7 @@
       </div>
     </div>
     <div class="footer__bottom">
-      <span>© 2026 Emi Body Movement · Allenamento femminile in piccoli gruppi a Bolzano</span>
+      <span>© 2026 Emi Body Movement · P.IVA 03182870216 · Allenamento femminile in piccoli gruppi a Bolzano</span>
       <a class="footer__credit" href="https://www.auralpdigital.com" target="_blank" rel="noopener">Sito realizzato da <img src="assets/auralpdigital-logo.svg" width="556" height="119" alt="AuralpDigital" /></a>
     </div>
   </div>
@@ -367,16 +366,16 @@
 <!-- @end footer -->
 <!-- @include scripts -->
 <script src="js/config.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js" defer></script>
+<!-- librerie servite dal sito (stesse versioni di prima, uguali ai pacchetti npm): niente CDN esterni -->
+<script src="js/vendor/gsap.min.js" defer></script>
+<script src="js/vendor/ScrollTrigger.min.js" defer></script>
+<script src="js/vendor/lenis.min.js" defer></script>
 <script src="js/reduced-motion.js" defer></script>
 <script src="js/gsap-setup.js" defer></script>
 <script src="js/lenis-init.js" defer></script>
 <script src="js/chrome.js" defer></script>
 <script src="js/reveal.js" defer></script>
 <script src="js/ui.js" defer></script>
-<script src="js/principles.js" defer></script>
 <script src="js/scrollbar.js" defer></script>
 <!-- @end scripts -->
 </body>

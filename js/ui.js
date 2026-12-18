@@ -306,3 +306,14 @@
     });
   });
 })();
+
+/* Pagina cookie: "Revoca il consenso alla mappa" (prima era un onclick nella pagina, che la
+   Content-Security-Policy del sito non permette più). */
+document.querySelectorAll("[data-revoca-mappa]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    try {
+      localStorage.removeItem("emi-consenso-mappe");
+    } catch (e) {}
+    btn.textContent = "Consenso alla mappa revocato";
+  });
+});

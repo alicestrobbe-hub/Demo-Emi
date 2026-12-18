@@ -13,6 +13,10 @@ on:
     branches: [main]
   workflow_dispatch:
 
+# Il workflow legge solo il codice: nessun altro permesso al token di GitHub.
+permissions:
+  contents: read
+
 concurrency:
   group: vercel-production
   cancel-in-progress: false
@@ -21,6 +25,9 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    # Ambiente GitHub "production": se VERCEL_TOKEN sta qui (e non tra i secret del repo)
+    # ed è limitato al branch main, un branch qualsiasi non può leggerlo.
+    environment: production
     env:
       VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
       VERCEL_ORG_ID: team_AqDYMfcgbwRlT8djq68WP83X
@@ -36,8 +43,11 @@ jobs:
             echo "ok=true" >> "$GITHUB_OUTPUT"
           fi
 
-      - uses: actions/checkout@v4
+      # azioni bloccate su una versione precisa (commit), non su un'etichetta che può cambiare
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         if: steps.token.outputs.ok == 'true'
+        with:
+          persist-credentials: false
 
       # Senza la cartella .git Vercel non legge l'autore del commit,
       # quindi non può bloccare il deploy per "autore non nel team".
@@ -45,7 +55,7 @@ jobs:
         if: steps.token.outputs.ok == 'true'
         run: rm -rf .git
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         if: steps.token.outputs.ok == 'true'
         with:
           node-version: 24
