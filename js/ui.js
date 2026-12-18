@@ -287,8 +287,18 @@
       const full = answer.scrollHeight - parseFloat(getComputedStyle(answer).paddingBottom) + PAD;
       const to = open ? { height: `${full}px`, paddingBottom: `${PAD}px`, opacity: 1 } : { height: "0px", paddingBottom: "0px", opacity: 0 };
       answer.style.overflow = "hidden";
-      anim = answer.animate([from, to], { duration: Math.min(560, 280 + full * 0.35), easing: "cubic-bezier(0.22, 1, 0.36, 1)" });
-      anim.onfinish = () => { anim = null; answer.style.overflow = ""; done && done(); };
+      const duration = Math.min(560, 280 + full * 0.35);
+      const mine = (anim = answer.animate([from, to], { duration, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }));
+      let ended = false;
+      const complete = () => {
+        if (ended || anim !== mine) return; // già chiusa, o sostituita da un clic successivo
+        ended = true; anim = null;
+        answer.style.overflow = "";
+        done && done();
+      };
+      mine.onfinish = complete;
+      // rete di sicurezza: se il telefono salta dei fotogrammi (risparmio energetico), lo stato finale arriva lo stesso
+      setTimeout(() => { if (anim === mine) { mine.finish(); complete(); } }, duration + 300);
     }
 
     summary.addEventListener("click", (e) => {

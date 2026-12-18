@@ -95,6 +95,10 @@
   isolation: isolate;
 }
 @media (min-width: 900px) { .principles__media { aspect-ratio: 1 / 1; max-height: min(72svh, 620px); width: 100%; } }
+/* tablet in verticale e telefono in orizzontale: foto più bassa, così foto e principio aperto
+   stanno insieme nello schermo */
+@media (min-width: 600px) and (max-width: 899px) { .principles__media { aspect-ratio: 16 / 9; } }
+@media (max-width: 899px) { .principles__media { width: 100%; max-height: 52svh; } }
 .principles__photo { grid-area: 1 / 1; margin: 0; opacity: 0; transition: opacity 900ms var(--ease); overflow: hidden; }
 .principles__photo img:not(.bollo) { width: 100%; height: 100%; object-fit: cover; }
 .principles__photo.is-active { opacity: 1; z-index: 1; }
@@ -747,8 +751,8 @@ html:not(.js) .principles__body p { opacity: 1; }
   .footer__timbro { width: 78px; }
 }
 
-/* footer e menu: link alti almeno 44px, facili da toccare */
-@media (max-width: 899px) {
+/* footer e menu: link alti almeno 44px, facili da toccare (anche su iPad in orizzontale) */
+@media (max-width: 899px), (pointer: coarse) {
   .footer__cols ul { gap: 0; }
   .footer__cols li a { display: inline-flex; align-items: center; min-height: 44px; }
   .footer__cols address { padding-block: 8px; }
@@ -762,13 +766,34 @@ html:not(.js) .principles__body p { opacity: 1; }
 @media (max-width: 379px) {
   .switch button { padding-inline: 10px; gap: 6px; font-size: 0.875rem; }
   .switch__save { padding-inline: 7px; }
+  /* iPhone piccoli: "ascoltandoti." sta tutto accanto al timbro */
+  .footer__claim { font-size: 2.05rem; max-width: none; padding-right: 84px; }
 }
 
 /* schermi touch: niente effetti hover che restano "incollati" dopo il tocco */
 @media (hover: none) {
-  .btn:hover, .pcard-mini:hover { transform: none; }
+  .btn:hover, .pcard-mini:hover, .btn--google:hover { transform: none; }
   .pcard-mini:hover { box-shadow: none; }
   .tile:hover .photo img:not(.bollo) { transform: none; }
+  .btn--ghost:hover, .nav__icon:hover, .slider__btn:hover { background: transparent; }
+  .faq__item summary:hover::after { background-color: transparent; }
+  .menu__links a:hover { font-style: normal; }
+  /* su iPhone un tocco lascia il nastro in "hover" e lo fermerebbe per sempre */
+  .marquee:hover .marquee__track { animation-play-state: running; }
+}
+
+/* tocco: risposta immediata, come nelle app (al posto del riquadro grigio di Safari) */
+html { -webkit-tap-highlight-color: transparent; }
+@media (pointer: coarse) {
+  .btn:active { transform: scale(0.97); transition-duration: 80ms; }
+  .pcard-mini:active, .tile:active .photo { transform: scale(0.985); transition: transform 120ms var(--ease); }
+  .faq__item summary:active { opacity: 0.7; }
+  .link-arrow:active, .nav__icon:active, .nav__login:active { opacity: 0.6; }
+  /* link piccoli: area da toccare più grande del testo (alta almeno 44px), l'aspetto non cambia */
+  .link-arrow, .promo a, .footer__credit, #dove a.small { position: relative; }
+  .link-arrow::before, .promo a::before, .footer__credit::before, #dove a.small::before {
+    content: ""; position: absolute; inset: -10px -6px;
+  }
 }
 
 /* =====================================================================

@@ -68,7 +68,33 @@
   document.addEventListener("visibilitychange", sync);
   new IntersectionObserver((entries) => { visible = entries[0].isIntersecting; sync(); }, { threshold: 0.3 }).observe(root);
 
+  /* altezza fissa della lista = quella con il testo più lungo aperto: quando il principio cambia
+     da solo, quello che c'è sotto non salta (sul telefono si sta leggendo più giù mentre cambia) */
+  const list = root.querySelector(".principles__list");
+  function lockHeight() {
+    if (!list) return;
+    list.style.minHeight = "";
+    // tolgo l'altezza di tutti i testi (anche di quelli a metà apertura) e aggiungo il più lungo
+    const bodies = items.reduce((sum, it) => sum + (it.querySelector(".principles__body")?.offsetHeight || 0), 0);
+    const base = list.offsetHeight - bodies;
+    const tallest = Math.max(...items.map((it) => {
+      const inner = it.querySelector(".principles__body > div");
+      return inner ? inner.scrollHeight : 0;
+    }));
+    list.style.minHeight = `${Math.ceil(base + tallest)}px`;
+  }
+  let resizeT = null;
+  let lastW = window.innerWidth;
+  window.addEventListener("resize", () => {
+    if (window.innerWidth === lastW) return; // su iPhone la barra di Safari che si chiude cambia solo l'altezza
+    lastW = window.innerWidth;
+    clearTimeout(resizeT);
+    resizeT = setTimeout(lockHeight, 200);
+  });
+
   if (!reduced) root.classList.add("is-auto");
   sync();
   show(0);
+  lockHeight();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(lockHeight);
 })();
