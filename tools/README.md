@@ -22,5 +22,5 @@ cd tools && npm install        # una volta sola (installa sharp)
 - **Eventi in programma**: `js/eventi-data.js`.
 - **Prezzi**: blocco `<!-- PREZZI -->` in `percorsi.html` + `tools/partials/schema-business.html`.
 - **Banner promo in home**: classe `is-off` sull'elemento `.promo` in `index.html` per spegnerlo.
-- **Dominio**: canonical, Open Graph, sitemap e schema usano `https://www.emibodymovement.it` come segnaposto: cercare e sostituire quando c'è il dominio vero. L'immagine di anteprima (`og:image`) invece punta già a `https://demo-emi.vercel.app/…` perché funzioni subito: sostituire anche quella.
+- **Dominio**: canonical, Open Graph, sitemap e schema usano `https://www.emibodymovement.com` come segnaposto: cercare e sostituire quando c'è il dominio vero. L'immagine di anteprima (`og:image`) invece punta già a `https://demo-emi.vercel.app/…` perché funzioni subito: sostituire anche quella.
 - **Form contatti**: vedi `GESTIONALE.md`. `js/gestionale-form.js` non si tocca.
