@@ -3,6 +3,10 @@
   "git": {
     "deploymentEnabled": false
   },
+  "redirects": [
+    { "source": "/de", "destination": "/de/", "permanent": true },
+    { "source": "/en", "destination": "/en/", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/(.*)",

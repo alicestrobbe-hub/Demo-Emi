@@ -1,5 +1,6 @@
 /* Componenti: slider, video di Emi, interruttore percorsi, filtri journal, mappa con consenso */
 (function ui() {
+  const t = window.EBM.t; // testi nella lingua della pagina (js/i18n.js)
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---------- Slider orizzontale (frecce, barra di avanzamento, contatore "1 di 5") ---------- */
@@ -25,7 +26,7 @@
       const p = max > 0 ? track.scrollLeft / max : 1;
       if (bar) bar.style.width = `${Math.max(p, items.length ? 1 / items.length : 0) * 100}%`;
       const idx = current();
-      if (count) count.textContent = `${idx + 1} di ${items.length}`;
+      if (count) count.textContent = t("sliderConta", { n: idx + 1, tot: items.length });
       if (prev) prev.disabled = track.scrollLeft < 4;
       if (next) next.disabled = track.scrollLeft > max - 4;
       items.forEach((it, i) => it.setAttribute("aria-hidden", count && i !== idx ? "true" : "false"));
@@ -57,7 +58,7 @@
     function syncPlay() {
       const playing = !video.paused;
       playBtn.setAttribute("aria-pressed", String(!playing));
-      playBtn.setAttribute("aria-label", playing ? "Metti in pausa il video" : "Riproduci il video");
+      playBtn.setAttribute("aria-label", t(playing ? "videoPausa" : "videoPlay"));
     }
     function load() {
       if (video.dataset.src) {
@@ -81,7 +82,7 @@
       load();
       video.muted = !video.muted;
       soundBtn.setAttribute("aria-pressed", String(!video.muted));
-      soundBtn.setAttribute("aria-label", video.muted ? "Attiva l'audio" : "Disattiva l'audio");
+      soundBtn.setAttribute("aria-label", t(video.muted ? "audioOn" : "audioOff"));
       if (!video.muted && video.paused) { userPaused = false; video.play().catch(() => {}); }
     });
     playBtn.addEventListener("click", () => {
@@ -107,7 +108,7 @@
         knob.style.left = `${p * 100}%`;
         seek.setAttribute("aria-valuenow", String(Math.round(t)));
         seek.setAttribute("aria-valuemax", String(Math.round(dur())));
-        seek.setAttribute("aria-valuetext", `${Math.round(t)} secondi su ${Math.round(dur())}`);
+        seek.setAttribute("aria-valuetext", window.EBM.t("videoTempo", { t: Math.round(t), d: Math.round(dur()) }));
       }
       function loop() {
         if (!seeking) paint(video.currentTime);
@@ -163,10 +164,9 @@
     const playBtn = wrap.querySelector("[data-montage-play]");
     const barsBox = wrap.querySelector("[data-montage-bars]");
     // secondo in cui inizia ogni spezzone di assets/video/emi-sport.mp4 (se si rimonta il video, aggiornare qui)
-    const cuts = [
-      [0, "Backflip"], [1.27, "Sci"], [3.27, "Skate"], [5.67, "Ping pong"], [7.47, "Apnea"],
-      [10.27, "Balance board"], [12.23, "Corsa"], [13.23, "Tuffi"], [14.63, "Moto d'acqua"], [15.93, "Sub"],
-    ];
+    // nomi degli sport nella lingua della pagina: js/i18n.js, chiave "sport" (stesso ordine)
+    const sport = t("sport");
+    const cuts = [0, 1.27, 3.27, 5.67, 7.47, 10.27, 12.23, 13.23, 14.63, 15.93].map((s, i) => [s, sport[i]]);
     const fills = cuts.map(() => {
       const bar = document.createElement("span");
       bar.className = "phone__bar";
@@ -192,7 +192,7 @@
     function syncPlay() {
       const playing = !video.paused;
       playBtn.setAttribute("aria-pressed", String(!playing));
-      playBtn.setAttribute("aria-label", playing ? "Metti in pausa il video" : "Riproduci il video");
+      playBtn.setAttribute("aria-label", t(playing ? "videoPausa" : "videoPlay"));
       cancelAnimationFrame(raf);
       if (playing) loop(); else paint(video.currentTime);
     }
@@ -243,7 +243,7 @@
           item.hidden = !ok;
           if (ok) shown++;
         });
-        if (status) status.textContent = `${shown} ${shown === 1 ? "articolo" : "articoli"}`;
+        if (status) status.textContent = t(shown === 1 ? "articolo" : "articoli", { n: shown });
         if (window.ScrollTrigger) window.ScrollTrigger.refresh();
       });
     });
@@ -254,7 +254,7 @@
   function loadMap(box) {
     const iframe = document.createElement("iframe");
     iframe.src = box.dataset.mapSrc;
-    iframe.title = box.dataset.mapTitle || "Mappa";
+    iframe.title = box.dataset.mapTitle || t("mappa");
     iframe.loading = "lazy";
     iframe.referrerPolicy = "no-referrer-when-downgrade";
     iframe.allowFullscreen = true;
@@ -324,6 +324,6 @@ document.querySelectorAll("[data-revoca-mappa]").forEach((btn) => {
     try {
       localStorage.removeItem("emi-consenso-mappe");
     } catch (e) {}
-    btn.textContent = "Consenso alla mappa revocato";
+    btn.textContent = window.EBM.t("mappaRevocata");
   });
 });

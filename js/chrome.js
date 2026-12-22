@@ -110,7 +110,7 @@
   function setOpen(open) {
     root.classList.toggle("menu-open", open);
     burger.setAttribute("aria-expanded", String(open));
-    if (label) label.textContent = open ? "Chiudi il menu" : "Apri il menu";
+    if (label) label.textContent = window.EBM.t(open ? "menuChiudi" : "menuApri");
     document.body.style.overflow = open ? "hidden" : "";
     if (window.EBM && window.EBM.lenis) open ? window.EBM.lenis.stop() : window.EBM.lenis.start();
     if (open) {

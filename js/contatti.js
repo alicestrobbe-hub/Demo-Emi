@@ -4,6 +4,7 @@
  * e NON va riscritto qui. Regole: GESTIONALE.md.
  */
 (function leadForms() {
+  const t = window.EBM.t; // testi nella lingua della pagina (js/i18n.js)
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const params = new URLSearchParams(location.search);
 
@@ -56,15 +57,29 @@
 
     function validate() {
       errorBox.textContent = "";
-      if (!el.nome.value.trim()) return fail(el.nome, "Scrivi il tuo nome.");
-      if (!el.cognome.value.trim()) return fail(el.cognome, "Scrivi il tuo cognome.");
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.email.value.trim())) return fail(el.email, "Scrivi un indirizzo email valido.");
-      if (!pref()) return fail(form.querySelector('input[name="pref"]'), "Scegli come preferisci che ti ricontatti.");
+      if (!el.nome.value.trim()) return fail(el.nome, t("formNome"));
+      if (!el.cognome.value.trim()) return fail(el.cognome, t("formCognome"));
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.email.value.trim())) return fail(el.email, t("formEmail"));
+      if (!pref()) return fail(form.querySelector('input[name="pref"]'), t("formPref"));
       if (pref() !== "email" && !/^[+0-9 ()./-]{6,40}$/.test(el.telefono.value.trim())) {
-        return fail(el.telefono, "Scrivi un numero di telefono valido.");
+        return fail(el.telefono, t("formTelefono"));
       }
-      if (!el.privacy.checked) return fail(el.privacy, "Per mandare il messaggio serve la spunta sull'informativa privacy.");
+      if (!el.privacy.checked) return fail(el.privacy, t("formPrivacy"));
       return true;
+    }
+
+    /* Gli errori di js/gestionale-form.js e del gestionale arrivano in italiano (quel file non si tocca).
+       In italiano si mostrano così come sono; in tedesco e inglese si traducono i due messaggi noti,
+       per gli altri (es. un rifiuto del gestionale) si mostra il messaggio generale tradotto con
+       l'originale tra parentesi, così il motivo vero non si perde. */
+    function errorText(msg) {
+      if (window.EBM.lang === "it") return msg;
+      const noti = {
+        "Non riesco a mandare il messaggio. Riprova tra poco.": "formErrore",
+        "Non riesco a mandare il messaggio. Controlla la connessione e riprova.": "formOffline",
+      };
+      if (noti[msg]) return t(noti[msg]);
+      return t("formErrore") + (msg ? ` (${msg})` : "");
     }
 
     let sending = false;
@@ -74,7 +89,7 @@
       sending = true;
       submitBtn.setAttribute("aria-busy", "true");
       const label = submitBtn.textContent;
-      submitBtn.textContent = "Invio in corso…";
+      submitBtn.textContent = t("formInvio");
 
       // l'invio vero sta in js/gestionale-form.js: non riscriverlo qui
       const result = await window.EmiGestionale.sendLead({
@@ -96,14 +111,14 @@
 
       if (result.ok) {
         // il grazie compare SOLO se il gestionale ha risposto ok
-        if (successTitle) successTitle.textContent = `Grazie, ${el.nome.value.trim()}!`;
+        if (successTitle) successTitle.textContent = t("formGrazie", { nome: el.nome.value.trim() });
         form.hidden = true;
         success.hidden = false;
         success.focus({ preventScroll: true });
         if (!reduced && window.gsap) gsap.fromTo(success, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.7 });
         if (window.ScrollTrigger) window.ScrollTrigger.refresh();
       } else {
-        fail(null, result.error);
+        fail(null, errorText(result.error));
       }
     });
   });

@@ -17,7 +17,10 @@
     <div class="nav__right">
       <a class="nav__icon" href="{{root}}contatti.html#parliamone" data-scrivimi aria-label="Scrivi a Emi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="m4.5 7.5 7.5 5.5 7.5-5.5"/></svg></a>
       <a class="nav__icon" href="https://www.instagram.com/emi_bodymovement/" target="_blank" rel="noopener" aria-label="Instagram di Emi Body Movement"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg></a>
-      <a class="nav__login" href="https://emi-gestionale.vercel.app/login" data-accedi>Accedi</a>
+      <nav class="lang-switch nav__lang" aria-label="Lingua del sito">
+        <a href="#" data-lang="it" hreflang="it" lang="it" aria-label="Italiano">IT</a><span aria-hidden="true">·</span><a href="#" data-lang="de" hreflang="de" lang="de" aria-label="Deutsch">DE</a><span aria-hidden="true">·</span><a href="#" data-lang="en" hreflang="en" lang="en" aria-label="English">EN</a>
+      </nav>
+      <a class="nav__login" href="https://emi-gestionale.vercel.app/login" hreflang="it" data-accedi>Accedi</a>
       <a class="btn btn--primary btn--sm nav__cta" href="{{root}}contatti.html?cerco=prova#parliamone" data-prenota>Prenota<span class="nav__cta-extra"> una prova</span></a>
       <button class="nav__burger" type="button" aria-expanded="false" aria-controls="menu-mobile">
         <span class="visually-hidden" data-burger-label>Apri il menu</span>
@@ -27,6 +30,9 @@
   </div>
 </header>
 <div class="menu" id="menu-mobile" aria-label="Menu">
+  <nav class="lang-switch menu__lang" aria-label="Lingua del sito">
+    <a href="#" data-lang="it" hreflang="it" lang="it" aria-label="Italiano">IT</a><span aria-hidden="true">·</span><a href="#" data-lang="de" hreflang="de" lang="de" aria-label="Deutsch">DE</a><span aria-hidden="true">·</span><a href="#" data-lang="en" hreflang="en" lang="en" aria-label="English">EN</a>
+  </nav>
   <nav aria-label="Menu mobile">
     <ul class="menu__links">
       <li><a href="{{root}}index.html" data-nav="home">Home</a></li>
@@ -43,7 +49,7 @@
     <div class="menu__social">
       <a href="{{root}}contatti.html#parliamone" data-scrivimi><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="m4.5 7.5 7.5 5.5 7.5-5.5"/></svg> Scrivimi</a>
       <a href="https://www.instagram.com/emi_bodymovement/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg> Instagram</a>
-      <a href="https://emi-gestionale.vercel.app/login" data-accedi>Accedi all'area clienti</a>
+      <a href="https://emi-gestionale.vercel.app/login" hreflang="it" data-accedi>Accedi all'area clienti</a>
     </div>
   </div>
 </div>

@@ -12,6 +12,9 @@
  *     luogo: "Salewa Bivac, Bolzano",
  *     descrizione: "Una mattina sui pattini e brunch in giardino.",
  *     link: "eventi/roller.html",    // facoltativo: pagina con i dettagli
+ *     // facoltativi, per le pagine in tedesco e in inglese (se mancano si vede il testo italiano):
+ *     titolo_de: "Roller & Brunch", luogo_de: "Salewa Bivac, Bozen", descrizione_de: "Ein Vormittag auf Rollschuhen und Brunch im Garten.",
+ *     titolo_en: "Roller & Brunch", luogo_en: "Salewa Bivac, Bolzano", descrizione_en: "A morning on roller skates and brunch in the garden.",
  *   },
  */
 window.EMI_EVENTI = [];

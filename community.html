@@ -5,7 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Community ed eventi per donne a Bolzano | Emi Body Movement</title>
 <meta name="description" content="La community di Emi Body Movement a Bolzano: allenamenti in piccoli gruppi e poi pattini, brunch, escursioni e viaggi insieme. Esperienze aperte a tutte." />
+<!-- @lingue: scritto da tools/build.js (canonical e versioni nelle altre lingue) -->
 <link rel="canonical" href="https://www.emibodymovement.com/community.html" />
+<link rel="alternate" hreflang="it" href="https://www.emibodymovement.com/community.html" />
+<link rel="alternate" hreflang="de" href="https://www.emibodymovement.com/de/community.html" />
+<link rel="alternate" hreflang="en" href="https://www.emibodymovement.com/en/community.html" />
+<link rel="alternate" hreflang="x-default" href="https://www.emibodymovement.com/community.html" />
+<meta property="og:locale:alternate" content="de_DE" />
+<meta property="og:locale:alternate" content="en_GB" />
+<!-- @end lingue -->
 <meta property="og:type" content="website" />
 <meta property="og:locale" content="it_IT" />
 <meta property="og:site_name" content="Emi Body Movement" />
@@ -56,7 +64,10 @@
     <div class="nav__right">
       <a class="nav__icon" href="contatti.html#parliamone" data-scrivimi aria-label="Scrivi a Emi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="m4.5 7.5 7.5 5.5 7.5-5.5"/></svg></a>
       <a class="nav__icon" href="https://www.instagram.com/emi_bodymovement/" target="_blank" rel="noopener" aria-label="Instagram di Emi Body Movement"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg></a>
-      <a class="nav__login" href="https://emi-gestionale.vercel.app/login" data-accedi>Accedi</a>
+      <nav class="lang-switch nav__lang" aria-label="Lingua del sito">
+        <a href="community.html" aria-current="true" data-lang="it" hreflang="it" lang="it" aria-label="Italiano">IT</a><span aria-hidden="true">·</span><a href="de/community.html" data-lang="de" hreflang="de" lang="de" aria-label="Deutsch">DE</a><span aria-hidden="true">·</span><a href="en/community.html" data-lang="en" hreflang="en" lang="en" aria-label="English">EN</a>
+      </nav>
+      <a class="nav__login" href="https://emi-gestionale.vercel.app/login" hreflang="it" data-accedi>Accedi</a>
       <a class="btn btn--primary btn--sm nav__cta" href="contatti.html?cerco=prova#parliamone" data-prenota>Prenota<span class="nav__cta-extra"> una prova</span></a>
       <button class="nav__burger" type="button" aria-expanded="false" aria-controls="menu-mobile">
         <span class="visually-hidden" data-burger-label>Apri il menu</span>
@@ -66,6 +77,9 @@
   </div>
 </header>
 <div class="menu" id="menu-mobile" aria-label="Menu">
+  <nav class="lang-switch menu__lang" aria-label="Lingua del sito">
+    <a href="community.html" aria-current="true" data-lang="it" hreflang="it" lang="it" aria-label="Italiano">IT</a><span aria-hidden="true">·</span><a href="de/community.html" data-lang="de" hreflang="de" lang="de" aria-label="Deutsch">DE</a><span aria-hidden="true">·</span><a href="en/community.html" data-lang="en" hreflang="en" lang="en" aria-label="English">EN</a>
+  </nav>
   <nav aria-label="Menu mobile">
     <ul class="menu__links">
       <li><a href="index.html" data-nav="home">Home</a></li>
@@ -82,7 +96,7 @@
     <div class="menu__social">
       <a href="contatti.html#parliamone" data-scrivimi><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="m4.5 7.5 7.5 5.5 7.5-5.5"/></svg> Scrivimi</a>
       <a href="https://www.instagram.com/emi_bodymovement/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg> Instagram</a>
-      <a href="https://emi-gestionale.vercel.app/login" data-accedi>Accedi all'area clienti</a>
+      <a href="https://emi-gestionale.vercel.app/login" hreflang="it" data-accedi>Accedi all'area clienti</a>
     </div>
   </div>
 </div>
@@ -392,7 +406,7 @@
         <ul>
           <li><address>Via Bivio 62/C<br />39100 Bolzano (BZ)</address></li>
           <li><a href="mailto:emibodymovement@gmail.com">emibodymovement@gmail.com</a></li>
-          <li><a href="https://emi-gestionale.vercel.app/login" data-accedi>Accedi all'area clienti</a></li>
+          <li><a href="https://emi-gestionale.vercel.app/login" hreflang="it" data-accedi>Accedi all'area clienti</a></li>
         </ul>
       </div>
       <div>
@@ -426,6 +440,8 @@
 <!-- @end footer -->
 <!-- @include scripts -->
 <script src="js/config.js"></script>
+<!-- testi scritti dagli script (menu, video, eventi, form) nella lingua della pagina -->
+<script src="js/i18n.js"></script>
 <!-- librerie servite dal sito (stesse versioni di prima, uguali ai pacchetti npm): niente CDN esterni -->
 <script src="js/vendor/gsap.min.js" defer></script>
 <script src="js/vendor/ScrollTrigger.min.js" defer></script>
