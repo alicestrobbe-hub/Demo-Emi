@@ -86,12 +86,15 @@
   </section>
   <section class="section section--flush-top bg-panna">
     <div class="container container--narrow prose legal">
-      <!-- TESTO PROVVISORIO: da completare con la consulenza privacy -->
-      <p>Questo sito non usa cookie di profilazione.</p>
-      <p><strong>Mappa di Google.</strong> Nella pagina Contatti la mappa di Google Maps si carica solo dopo che premi "Mostra la mappa". Da quel momento Google può impostare i propri cookie. La tua scelta viene ricordata in questo browser (memoria locale) per non chiedertela di nuovo.</p>
-      <p><strong>Font e script.</strong> Caratteri tipografici e script sono serviti direttamente da questo sito: aprendo le pagine il tuo browser non contatta servizi esterni.</p>
-      <p>Per qualsiasi domanda scrivi a <a href="mailto:emibodymovement@gmail.com">emibodymovement@gmail.com</a>.</p>
-      <p><button type="button" class="btn btn--ghost btn--sm" data-revoca-mappa>Revoca il consenso alla mappa</button></p>
+      <p>Questo sito non usa cookie di profilazione né di pubblicità. Usa strumenti tecnici, che non chiedono il consenso, e conta le visite con Google Analytics solo se lo accetti.</p>
+      <p><strong>Statistiche delle visite (Google Analytics 4).</strong> Alla prima visita un riquadro ti chiede se puoi aiutarci a capire come usi il sito. Solo se premi "Accetto" si carica Google Analytics, che conta in forma aggregata le pagine viste, da dove arrivi e con che tipo di dispositivo. Mette i cookie <code>_ga</code> e <code>_ga_…</code>, che durano 13 mesi. Google Signals e le funzioni pubblicitarie sono spenti, Google non registra il tuo indirizzo IP e i dati restano in Google Analytics per 2 mesi. Il fornitore è Google Ireland Limited, che tratta i dati per conto dello studio; alcuni dati possono arrivare a Google LLC negli Stati Uniti, che aderisce al Data Privacy Framework UE-USA. Le regole di Google: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">privacy</a> e <a href="https://policies.google.com/technologies/cookies" target="_blank" rel="noopener">cookie</a>. Se premi "Rifiuto" o chiudi il riquadro, Google Analytics non si carica e il sito funziona uguale.</p>
+      <p><strong>Mappa di Google.</strong> Nella pagina Contatti la mappa di Google Maps si carica solo dopo che premi "Mostra la mappa". Da quel momento Google può impostare i propri cookie, con le sue regole.</p>
+      <p><strong>Le tue scelte.</strong> Le risposte su statistiche e mappa restano nella memoria locale di questo browser, così non te le chiediamo a ogni pagina: <code>emi-consenso-statistiche</code> per 6 mesi, poi te lo richiediamo, e <code>emi-consenso-mappe</code> finché non la revochi. Sono strumenti tecnici.</p>
+      <p><strong>Font e script.</strong> Caratteri tipografici e script sono serviti da questo sito. L'unico script esterno è quello di Google Analytics, e solo dopo il tuo consenso.</p>
+      <p><strong>Cambiare idea.</strong> Puoi cambiare la scelta quando vuoi, anche da "Preferenze cookie" in fondo a ogni pagina. Se ritiri il consenso alle statistiche, togliamo anche i cookie di Google Analytics già messi.</p>
+      <p class="btn-row"><button type="button" class="btn btn--ghost btn--sm" data-cookie-prefs hidden>Cambia la scelta sulle statistiche</button> <button type="button" class="btn btn--ghost btn--sm" data-revoca-mappa>Revoca il consenso alla mappa</button></p>
+      <p>Per qualsiasi domanda scrivi a <a href="mailto:emibodymovement@gmail.com">emibodymovement@gmail.com</a>. Come trattiamo i dati personali lo trovi nell'<a href="privacy.html">informativa privacy</a>.</p>
+      <p><em>Ultimo aggiornamento: 22 dicembre 2026.</em></p>
     </div>
   </section>
 </main>
@@ -143,6 +146,7 @@
           <li><a href="impressum.html">Impressum</a></li>
           <li><a href="privacy.html">Privacy</a></li>
           <li><a href="cookie.html">Cookie</a></li>
+          <li hidden><a href="cookie.html" data-cookie-prefs>Preferenze cookie</a></li>
           <li><a href="sitemap.xml">Sitemap</a></li>
         </ul>
       </div>
@@ -171,6 +175,7 @@
 <script src="js/chrome.js" defer></script>
 <script src="js/reveal.js" defer></script>
 <script src="js/ui.js" defer></script>
+<script src="js/analytics.js" defer></script>
 <script src="js/scrollbar.js" defer></script>
 <!-- @end scripts -->
 </body>

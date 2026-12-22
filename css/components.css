@@ -780,3 +780,29 @@ html.is-scrollbar-dragging, html.is-scrollbar-dragging * { user-select: none; cu
   transition: width var(--t-fast) var(--ease), right var(--t-fast) var(--ease), background var(--t-fast);
 }
 .scrollbar:hover .scrollbar__thumb, .scrollbar.is-dragging .scrollbar__thumb { width: 10px; right: 4px; background: var(--terracotta); }
+
+/* ---------- CONSENSO ALLE STATISTICHE (js/analytics.js) ----------
+   Compare solo se in js/config.js c'è gaId. Due pulsanti uguali: rifiutare costa quanto accettare. */
+.consent {
+  position: fixed; z-index: 120; left: 12px; right: 12px; bottom: 12px;
+  max-width: 420px; padding: 22px 22px 20px;
+  background: var(--cioccolato); color: var(--panna);
+  border-radius: var(--r-card);
+  box-shadow: 0 24px 60px -24px rgb(var(--scrim) / 0.65);
+}
+.consent[hidden] { display: none; }
+@media (min-width: 720px) { .consent { left: auto; right: 24px; bottom: 24px; padding: 26px 26px 24px; } }
+.consent__title { font-family: var(--ff-serif); font-weight: 400; font-size: 1.65rem; line-height: 1.08; margin: 0 40px 10px 0; text-wrap: balance; }
+.consent__title em { font-style: italic; }
+.consent__text { margin: 0; font-size: var(--fs-small); line-height: 1.5; color: var(--on-dark-soft); }
+.consent__text a { color: var(--panna); text-decoration: underline; text-underline-offset: 3px; }
+.consent__actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
+.consent__actions .btn { width: 100%; }
+.consent__x {
+  position: absolute; top: 12px; right: 12px;
+  width: 44px; height: 44px; display: grid; place-items: center;
+  border: 0; border-radius: var(--r-pill); background: transparent; color: var(--panna); cursor: pointer;
+}
+.consent__x:hover { background: color-mix(in srgb, var(--panna) 12%, transparent); }
+.consent__x svg { width: 20px; height: 20px; }
+.consent__x:focus-visible, .consent .btn:focus-visible { outline: 2px solid var(--ambra); outline-offset: 2px; }
