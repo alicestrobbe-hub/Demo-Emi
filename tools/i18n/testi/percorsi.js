@@ -91,9 +91,9 @@ module.exports = {
   "Prima provi, poi <em>scegli</em>.": { de: "Erst ausprobieren, dann <em>entscheiden</em>.", en: "Try first, then <em>choose</em>." },
   "La prova": { de: "Das Probetraining", en: "The trial session" },
   "20 €": { de: "20 €", en: "€20" },
-  "Un'ora di allenamento con il gruppo: ci conosciamo, vedi lo studio e capisco da dove partire.": {
-    de: "Eine Stunde Training mit der Gruppe: Wir lernen uns kennen, du siehst das Studio und ich sehe, wo wir anfangen.",
-    en: "An hour's training with the group: we get to know each other, you see the studio and I work out where to start.",
+  "Un'ora di allenamento individuale, solo io e te: ci conosciamo, vedi lo studio e capisco da dove partire.": {
+    de: "Eine Stunde Einzeltraining, nur du und ich: Wir lernen uns kennen, du siehst das Studio und ich sehe, wo wir anfangen.",
+    en: "An hour's one-to-one training, just you and me: we get to know each other, you see the studio and I work out where to start.",
   },
   "Il Welcome Benefit": { de: "Der Welcome Benefit", en: "The Welcome Benefit" },
   "−20 € <span>e allenamenti in omaggio</span>": { de: "−20 € <span>und Einheiten geschenkt</span>", en: "−€20 <span>and free sessions</span>" },
