@@ -67,6 +67,19 @@ const VECCHIE = {
   "roller3.jpg": "evento-roller-3",
 };
 
+// foto della community all'aperto: originali in "assets/foto community nuove/" (non nel repo)
+const COMMUNITY = {
+  "6726b229-ba1a-4987-90e6-3f22c8a34751.jpg": "community-spiaggia-gruppo",
+  "IMG_1024.JPG": "community-skate-insieme",
+  "ccb086f6-8356-4923-ae2b-f2ed39c91352.jpg": "community-chiacchiere",
+  "61ed4401-6016-4baf-8f0d-1eb14e3e8c7e.jpg": "community-surf-gruppo",
+  "8c86f409-f093-474c-9160-d1eee05ab450.jpg": "community-surf-preparazione",
+  "IMG_1025.JPG": "community-surf-onda",
+  "IMG_1026.JPG": "community-moto-acqua",
+  "ddaa67cf-2ca3-45d2-9d8e-6bfde16e0f61.jpg": "community-yoga-tramonto",
+  "cd80dace-6ce2-4d73-a7cd-d2cd3f094544.jpg": "community-skatepark",
+};
+
 async function exportOne(file, name, manifest) {
   const img = sharp(file).rotate(); // applica l'orientamento EXIF, poi i metadati vengono scartati
   const meta = await img.metadata();
@@ -105,6 +118,9 @@ async function exportOne(file, name, manifest) {
   }
   for (const [f, name] of Object.entries(VECCHIE)) {
     if (wanted(name)) await exportOne(path.join(ROOT, "assets", f), name, manifest);
+  }
+  for (const [f, name] of Object.entries(COMMUNITY)) {
+    if (wanted(name)) await exportOne(path.join(ROOT, "assets", "foto community nuove", f), name, manifest);
   }
   // poster del video (primo fotogramma utile) — generato a parte con ffmpeg se serve
   fs.writeFileSync(manifestFile, JSON.stringify(manifest, null, 2));

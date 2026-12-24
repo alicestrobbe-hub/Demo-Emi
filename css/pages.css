@@ -562,8 +562,10 @@ html:not(.js) .principles__body p { opacity: 1; }
 .frame-salto img:not(.bollo) { object-position: 30% 50%; }
 /* home "Lo studio": foto orizzontale in un riquadro quadrato, i due visi restano interi */
 .frame-risata img:not(.bollo) { object-position: 24% 50%; }
-/* community "Ci muoviamo anche fuori": la ragazza in bici è al centro, un po' in basso */
-.frame-bici img:not(.bollo) { object-position: 50% 62%; }
+/* community "Ci muoviamo anche fuori": foto verticale, le due ragazze in skate stanno nella metà bassa */
+.frame-skate img:not(.bollo) { object-position: 50% 72%; }
+/* community "Puoi unirti anche tu": il gruppo al centro, le tavole in primo piano */
+.frame-surf img { object-position: 52% 60%; }
 /* foto verticale già mostrata per intero in larghezza: piccolo zoom verso destra */
 .frame-right img:not(.bollo) { transform: scale(1.16); transform-origin: 92% 62%; }
 
@@ -602,9 +604,8 @@ html:not(.js) .principles__body p { opacity: 1; }
 .frame-rilassamento img:not(.bollo) { object-position: 50% 55%; }
 @media (min-width: 900px) { .frame-rilassamento img:not(.bollo) { object-position: 64% 55%; } }
 
-/* community, "Ci muoviamo anche fuori": copertina roller (gruppo in basso, albero sopra) */
-.frame-roller img:not(.bollo) { object-position: 50% 66%; }
-@media (min-width: 900px) { .frame-roller img:not(.bollo) { object-position: 50% 55%; } }
+/* home, community: il gruppo seduto in spiaggia sta a sinistra del centro, in basso */
+.frame-spiaggia img:not(.bollo) { object-position: 48% 70%; }
 
 /* metodo, "Una preparazione fisica a 360°": testo + montaggio video delle discipline di Emi */
 .prep { align-items: start; }
@@ -745,7 +746,9 @@ html:not(.js) .principles__body p { opacity: 1; }
 
   /* form: le tre scelte su una riga sola */
   .choices { gap: 6px; }
-  .choice span { padding-inline: 14px; font-size: 1rem; }
+  .choice span { padding-inline: 10px; gap: 6px; font-size: 1rem; } /* le tre scelte restano in riga anche con l'icona */
+  .choice .brand-icon { width: 18px; height: 18px; }
+  @media (max-width: 374px) { .choices { gap: 4px; } .choice span { padding-inline: 7px; gap: 5px; } }
 
   .timeline li { gap: 16px; }
 
@@ -1117,16 +1120,29 @@ html { -webkit-tap-highlight-color: transparent; }
   /* mappa: riquadro visibile anche ora che la sezione è panna */
   .map { background: var(--panna-scura); }
 
+  /* barra piena: stesso panna della barra di stato di Safari, i testi scuri del footer non traspaiono */
+  .nav { background-color: var(--panna); }
+
   /* ---------- 5. footer: arriva con un tramonto lungo, non con un taglio ---------- */
   .footer {
+    --alba-1: color-mix(in srgb, var(--ambra) 38%, var(--panna));
+    --alba-2: color-mix(in srgb, var(--terracotta) 62%, var(--ambra-soft));
+    --alba-3: color-mix(in srgb, var(--terracotta) 55%, var(--mattone));
+    --alba-4: color-mix(in srgb, var(--terracotta) 17%, var(--mattone)); /* attacco morbido, senza riga */
+    --logo-h: calc((100vw - 2 * var(--gutter)) * 0.28 + 44px); /* logo + spazio sotto: qui il fondo è già panna */
     padding-top: 260px;
     background: linear-gradient(to bottom,
-      var(--panna) 0,
-      color-mix(in srgb, var(--ambra) 38%, var(--panna)) 52px,
-      color-mix(in srgb, var(--terracotta) 62%, var(--ambra-soft)) 114px,
-      color-mix(in srgb, var(--terracotta) 55%, var(--mattone)) 176px,
-      var(--mattone) 244px);
+      var(--panna) 0, var(--alba-1) 52px, var(--alba-2) 114px, var(--alba-3) 172px, var(--alba-4) 212px, var(--mattone) 256px,
+      var(--mattone) calc(100% - var(--logo-h) - 256px),
+      var(--alba-4) calc(100% - var(--logo-h) - 212px),
+      var(--alba-3) calc(100% - var(--logo-h) - 172px),
+      var(--alba-2) calc(100% - var(--logo-h) - 112px),
+      var(--alba-1) calc(100% - var(--logo-h) - 52px),
+      var(--panna) calc(100% - var(--logo-h)));
   }
+  /* finale: il bordeaux torna panna e il logo è bordeaux. Sotto l'ultima riga Safari e Chrome mostrano
+     il fondo della pagina (panna) dietro alle loro barre: così continua il footer invece di tagliarlo */
+  .footer__logo { margin-top: 250px; padding-bottom: max(28px, env(safe-area-inset-bottom, 0px)); color: var(--mattone); }
   .footer__timbro { top: 248px; }
   /* voci in due colonne: metà dello scorrimento */
   .footer__cols { gap: 32px 24px; }

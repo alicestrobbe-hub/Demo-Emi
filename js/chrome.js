@@ -107,8 +107,13 @@
   if (!burger || !menu) return;
   const root = document.documentElement;
 
+  let closingTimer = 0;
   function setOpen(open) {
+    if (open === root.classList.contains("menu-open")) return;
+    clearTimeout(closingTimer);
     root.classList.toggle("menu-open", open);
+    root.classList.toggle("menu-closing", !open); // la barra torna del suo colore mentre la tenda risale
+    if (!open) closingTimer = setTimeout(() => root.classList.remove("menu-closing"), 420);
     burger.setAttribute("aria-expanded", String(open));
     if (label) label.textContent = open ? "Chiudi il menu" : "Apri il menu";
     document.body.style.overflow = open ? "hidden" : "";
@@ -116,11 +121,25 @@
     if (open) {
       setHidden(false);
       const first = menu.querySelector("a");
-      if (first) setTimeout(() => first.focus(), 80);
+      if (first) setTimeout(() => { if (root.classList.contains("menu-open")) first.focus({ preventScroll: true }); }, 80);
     }
   }
   burger.addEventListener("click", () => setOpen(!root.classList.contains("menu-open")));
-  menu.addEventListener("click", (e) => { if (e.target.closest("a")) setOpen(false); });
+  menu.addEventListener("click", (e) => {
+    const a = e.target.closest("a");
+    if (!a) return;
+    /* link a un'altra pagina: il menu resta aperto finché arriva quella nuova, così non si rivede per un attimo la vecchia */
+    const samePage = a.hash && a.origin === location.origin && a.pathname === location.pathname && a.search === location.search;
+    if (samePage || a.target === "_blank" || e.metaKey || e.ctrlKey || e.shiftKey) setOpen(false);
+  });
+  /* tasto indietro: il browser può ridare la pagina com'era, con il menu aperto. Si chiude senza animazione */
+  window.addEventListener("pageshow", (e) => {
+    if (!e.persisted || !root.classList.contains("menu-open")) return;
+    root.classList.add("menu-instant");
+    setOpen(false);
+    root.classList.remove("menu-closing");
+    requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove("menu-instant")));
+  });
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && root.classList.contains("menu-open")) { setOpen(false); burger.focus(); }
   });

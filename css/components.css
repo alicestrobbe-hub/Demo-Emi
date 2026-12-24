@@ -21,7 +21,6 @@
   background-color: transparent;
   color: var(--panna);
 }
-.menu-open .nav { background-color: transparent; color: var(--panna); border-color: transparent; transform: none; }
 
 .nav__inner {
   height: 100%;
@@ -69,7 +68,8 @@
   .nav__cta { padding-inline: 18px; }
   .nav__cta-extra { display: none; }
   .nav__inner { gap: 12px; }
-  .menu-open .nav__cta { visibility: hidden; }
+  .nav__cta { transition: opacity 160ms linear, visibility 0s, background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease); }
+  .menu-open .nav__cta { opacity: 0; visibility: hidden; transition: opacity 120ms linear, visibility 0s linear 120ms; }
 }
 .has-photo-hero .nav:not(.is-scrolled) .nav__cta { --btn-bg: var(--panna); --btn-fg: var(--cioccolato); }
 
@@ -81,12 +81,12 @@
 .nav__burger-lines { position: relative; width: 26px; height: 10px; }
 .nav__burger-lines::before, .nav__burger-lines::after {
   content: ""; position: absolute; left: 0; right: 0; height: 2px; background: currentColor;
-  transition: transform var(--t-med) var(--ease), top var(--t-med) var(--ease);
+  transition: transform 360ms var(--ease);
 }
 .nav__burger-lines::before { top: 0; }
 .nav__burger-lines::after { top: 8px; }
-.menu-open .nav__burger-lines::before { top: 4px; transform: rotate(45deg); }
-.menu-open .nav__burger-lines::after { top: 4px; transform: rotate(-45deg); }
+.menu-open .nav__burger-lines::before { transform: translateY(4px) rotate(45deg); }
+.menu-open .nav__burger-lines::after { transform: translateY(-4px) rotate(-45deg); }
 
 @media (min-width: 1180px) {
   .nav__links { display: block; }
@@ -96,17 +96,37 @@
   .nav__inner { gap: clamp(20px, 2.4vw, 40px); }
 }
 
-/* ---------- MENU MOBILE (schermo intero) ---------- */
+/* ---------- MENU MOBILE (schermo intero) ----------
+   Fondo panna come la pagina, non scuro: Safari su iPhone copia il colore del menu nelle sue barre
+   (sopra e sotto) e lo toglie in ritardo, quindi un menu scuro lascia una striscia scura dopo la chiusura.
+   Il fondo è una tenda (::before) che scende e risale: si muovono solo trasformazioni e opacità. */
+:root { --menu-in: 580ms; --menu-out: 380ms; }
 .menu {
   position: fixed; inset: 0; z-index: 90;
-  background: var(--cioccolato); color: var(--panna);
+  color: var(--cioccolato);
   display: flex; flex-direction: column;
   padding: calc(var(--nav-h) + 24px) var(--gutter) 32px;
   overflow-y: auto;
-  opacity: 0; visibility: hidden;
-  transition: opacity var(--t-med) var(--ease), visibility 0s linear var(--t-med);
+  overscroll-behavior: contain; /* iPhone: lo scroll dentro il menu non trascina la pagina sotto */
+  visibility: hidden; pointer-events: none;
+  /* alla chiusura il contenitore sparisce appena le voci sono svanite e resta solo la tenda che sale:
+     così Safari ridà subito alla sua barra in basso il colore della pagina */
+  transition: visibility 0s linear 110ms;
 }
-.menu-open .menu { opacity: 1; visibility: visible; transition: opacity var(--t-med) var(--ease); }
+.menu-open .menu { visibility: visible; pointer-events: auto; transition-delay: 0s; }
+.menu::before {
+  --edge: 180px; /* bordo inferiore sfumato, resta sotto lo schermo a menu aperto */
+  content: ""; position: fixed; z-index: -1; inset: 0 0 auto; height: calc(100% + var(--edge));
+  background:
+    radial-gradient(70% 26% at 100% 34%, color-mix(in srgb, var(--menta) 62%, transparent), transparent),
+    radial-gradient(64% 20% at 0% 54%, color-mix(in srgb, var(--ambra) 34%, transparent), transparent),
+    linear-gradient(to bottom, var(--panna) calc(100% - var(--edge)), color-mix(in srgb, var(--panna) 0%, transparent));
+  transform: translate3d(0, -100%, 0);
+  will-change: transform;
+  visibility: hidden;
+  transition: transform var(--menu-out) cubic-bezier(0.4, 0, 0.2, 1), visibility 0s linear var(--menu-out);
+}
+.menu-open .menu::before { transform: none; visibility: visible; transition: transform var(--menu-in) cubic-bezier(0.32, 0.72, 0, 1); }
 .menu ul { list-style: none; padding: 0; }
 .menu__links a {
   display: block;
@@ -115,7 +135,7 @@
   line-height: 1.12;
   text-decoration: none;
 }
-.menu__links a[aria-current="page"] { font-style: italic; }
+.menu__links a[aria-current="page"] { font-style: italic; color: var(--mattone); }
 .menu__links a:hover { font-style: italic; }
 .menu__bottom { margin-top: auto; padding-top: 40px; display: grid; gap: 20px; }
 .menu__bottom .btn { width: 100%; }
@@ -123,24 +143,37 @@
 .menu__social a { text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
 .menu__social svg { width: 20px; height: 20px; }
 @media (min-width: 1180px) { .menu { display: none; } }
-/* iPhone: lo scroll dentro il menu non trascina la pagina sotto */
-.menu { overscroll-behavior: contain; }
-/* apertura: le voci salgono a cascata (solo trasformazioni e opacità) */
-.js-motion .menu__links li, .js-motion .menu__bottom {
-  opacity: 0; transform: translateY(14px);
-  transition: opacity 0.2s var(--ease), transform 0.2s var(--ease);
+
+/* le voci salgono a cascata dietro alla tenda; alla chiusura spariscono subito, tutte insieme */
+.menu__links li, .menu__bottom {
+  opacity: 0; transform: translate3d(0, 18px, 0);
+  transition: opacity 110ms linear, transform 0s linear var(--menu-out);
 }
-.js-motion.menu-open .menu__links li, .js-motion.menu-open .menu__bottom {
+.menu-open .menu__links li, .menu-open .menu__bottom {
   opacity: 1; transform: none;
-  transition: opacity 0.5s var(--ease), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 360ms linear, transform 560ms var(--ease);
+  transition-delay: calc(110ms + var(--i, 0) * 32ms);
 }
-.js-motion.menu-open .menu__links li:nth-child(2) { transition-delay: 0.04s; }
-.js-motion.menu-open .menu__links li:nth-child(3) { transition-delay: 0.08s; }
-.js-motion.menu-open .menu__links li:nth-child(4) { transition-delay: 0.12s; }
-.js-motion.menu-open .menu__links li:nth-child(5) { transition-delay: 0.16s; }
-.js-motion.menu-open .menu__links li:nth-child(6) { transition-delay: 0.2s; }
-.js-motion.menu-open .menu__links li:nth-child(n+7) { transition-delay: 0.24s; }
-.js-motion.menu-open .menu__bottom { transition-delay: 0.28s; }
+.menu__links li:nth-child(2) { --i: 1; }
+.menu__links li:nth-child(3) { --i: 2; }
+.menu__links li:nth-child(4) { --i: 3; }
+.menu__links li:nth-child(5) { --i: 4; }
+.menu__links li:nth-child(6) { --i: 5; }
+.menu__links li:nth-child(n+7) { --i: 6; }
+.menu__bottom { --i: 7; }
+
+/* barra sopra la foto (testo chiaro): diventa scura appena la tenda le passa dietro, torna chiara quando se ne va.
+   Se è già panna non cambia niente. "html body .nav.nav" vince sulle regole delle foto di apertura. */
+html.menu-open body .nav.nav { color: var(--cioccolato); border-color: transparent; transform: none; transition: color 120ms linear, border-color 120ms linear; }
+@media (min-width: 560px) { html.menu-open body .nav.nav .nav__cta { --btn-bg: var(--accent); --btn-fg: var(--on-accent); } } /* sotto i 560px il bottone svanisce e basta */
+.menu-closing .nav { transition: color 110ms linear 150ms, border-color 140ms linear 240ms; }
+@media (max-width: 559px) { .menu-closing .nav__cta { transition: opacity 160ms linear 180ms, visibility 0s; } }
+/* menu già aperto quando si torna indietro nella cronologia: si chiude senza animazione */
+.menu-instant .nav, .menu-instant .nav *, .menu-instant .nav *::before, .menu-instant .nav *::after,
+.menu-instant .menu, .menu-instant .menu *, .menu-instant .menu::before { transition: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .menu, .menu::before, .menu *, .menu-closing .nav { transition-delay: 0s !important; }
+}
 
 /* ---------- HERO A TUTTO SCHERMO (foto) ---------- */
 .hero {
@@ -428,6 +461,9 @@
 .review__name { display: block; font-weight: 600; }
 .review__meta { display: block; font-size: 0.8125rem; color: var(--text-soft); margin-top: 2px; }
 
+/* icone di Instagram e WhatsApp con i colori originali (assets/brand/instagram.svg, whatsapp.svg) */
+.brand-icon { width: 22px; height: 22px; flex: none; }
+
 /* "Google" con i colori originali del marchio */
 .google-word { font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; }
 .google-word > span:nth-child(1), .google-word > span:nth-child(4) { color: #4285F4; }
@@ -594,7 +630,7 @@ fieldset.field { border: 0; padding: 0; min-width: 0; }
 .choice { position: relative; }
 .choice input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
 .choice span {
-  display: inline-flex; align-items: center; min-height: 46px; padding: 10px 20px;
+  display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 10px 20px;
   border-radius: var(--r-pill);
   border: 1.5px solid color-mix(in srgb, var(--cioccolato) 35%, transparent);
   background: transparent;

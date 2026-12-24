@@ -406,5 +406,79 @@
       1600,
       2400
     ]
+  },
+  "community-spiaggia-gruppo": {
+    "width": 1600,
+    "height": 1066,
+    "widths": [
+      800,
+      1600
+    ]
+  },
+  "community-skate-insieme": {
+    "width": 1280,
+    "height": 1920,
+    "widths": [
+      800,
+      1280
+    ]
+  },
+  "community-chiacchiere": {
+    "width": 1600,
+    "height": 1066,
+    "widths": [
+      800,
+      1600
+    ]
+  },
+  "community-surf-gruppo": {
+    "width": 1600,
+    "height": 1066,
+    "widths": [
+      800,
+      1600
+    ]
+  },
+  "community-surf-preparazione": {
+    "width": 1600,
+    "height": 1066,
+    "widths": [
+      800,
+      1600
+    ]
+  },
+  "community-surf-onda": {
+    "width": 1920,
+    "height": 1280,
+    "widths": [
+      800,
+      1600,
+      1920
+    ]
+  },
+  "community-moto-acqua": {
+    "width": 2976,
+    "height": 1984,
+    "widths": [
+      800,
+      1600,
+      2400
+    ]
+  },
+  "community-yoga-tramonto": {
+    "width": 1600,
+    "height": 1066,
+    "widths": [
+      800,
+      1600
+    ]
+  },
+  "community-skatepark": {
+    "width": 1600,
+    "height": 1066,
+    "widths": [
+      800,
+      1600
+    ]
   }
 }
