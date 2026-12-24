@@ -220,11 +220,13 @@
         </div>
       </div>
 
-      <div class="meet__media" data-reveal>
+      <div class="meet__media">
         <div class="vid" data-video>
           <span class="meet__arch" aria-hidden="true"></span>
           <div class="vid__frame">
-            <video muted loop playsinline preload="none" poster="assets/img/emi-video-poster.webp" data-src="assets/video/emi-si-racconta.mp4" width="720" height="1280" aria-label="Emi racconta perché è nato Emi Body Movement (video con sottotitoli)"></video>
+            <!-- la copertina è il primo fotogramma del video (se si rimonta il video, rifarla): resta sotto finché il video non ha un'immagine da mostrare -->
+            <img class="vid__poster" src="assets/img/emi-video-poster.webp" width="720" height="1280" alt="" />
+            <video muted loop playsinline preload="none" data-src="assets/video/emi-si-racconta.mp4" width="720" height="1280" aria-label="Emi racconta perché è nato Emi Body Movement (video con sottotitoli)"></video>
             <div class="vid__seek" data-video-seek role="slider" tabindex="0" aria-label="Avanzamento del video" aria-valuemin="0" aria-valuemax="31" aria-valuenow="0" aria-valuetext="0 secondi su 31">
               <div class="vid__seek-track"><div class="vid__seek-fill"></div><div class="vid__seek-knob"></div></div>
             </div>

@@ -482,7 +482,10 @@
   background: var(--cioccolato);
   box-shadow: var(--shadow-soft);
 }
-.vid__frame video { width: 100%; height: 100%; object-fit: cover; }
+.vid__poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* il video compare solo quando ha un fotogramma pronto (ui.js): sotto c'è sempre la copertina, mai un vuoto */
+.vid__frame video { position: relative; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+.vid__frame video.is-ready { opacity: 1; }
 .vid__frame::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 110px;
   background: linear-gradient(to top, rgb(var(--scrim) / 0.38), rgb(var(--scrim) / 0));

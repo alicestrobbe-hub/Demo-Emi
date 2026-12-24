@@ -61,10 +61,21 @@
     }
     function load() {
       if (video.dataset.src) {
+        video.preload = "auto";
         video.src = video.dataset.src;
         delete video.dataset.src;
       }
     }
+
+    /* si scarica subito dopo l'apertura della pagina (prima la foto d'apertura), così è già pronto quando ci si arriva */
+    if (document.readyState === "complete") load();
+    else window.addEventListener("load", load, { once: true });
+
+    /* sotto c'è la copertina, uguale al primo fotogramma: il video la copre solo quando ha davvero un'immagine */
+    const showVideo = () => video.classList.add("is-ready");
+    if (video.requestVideoFrameCallback) video.requestVideoFrameCallback(showVideo);
+    video.addEventListener("timeupdate", () => { if (video.currentTime > 0 && video.readyState >= 2) showVideo(); });
+
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => {
         if (e.isIntersecting) {
