@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.emibodymovement.it/sitemap.xml
+Sitemap: https://www.emibodymovement.com/sitemap.xml
