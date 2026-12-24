@@ -543,7 +543,7 @@
 /* ---------- FORM CONTATTI ---------- */
 .contact { display: grid; }
 .contact__photo { position: relative; min-height: 70vh; }
-.contact__photo img:not(.bollo) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 45% 30%; } /* contatto-sorrisi: volti in alto al centro */
+.contact__photo img:not(.bollo) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 14%; } /* emi-sorriso: il viso è in alto al centro */
 .contact__card { padding: clamp(48px, 7vw, 112px) var(--gutter); }
 .contact__card > header > * + * { margin-top: 18px; }
 .contact__card header { margin-bottom: 36px; max-width: 560px; }

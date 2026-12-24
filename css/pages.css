@@ -560,8 +560,10 @@ html:not(.js) .principles__body p { opacity: 1; }
 .frame-up img:not(.bollo) { object-position: 50% 22%; }
 .frame-up-lieve img:not(.bollo) { object-position: 50% 10%; }
 .frame-salto img:not(.bollo) { object-position: 30% 50%; }
-/* home "Lo studio": foto quadrata, tagliata a sinistra per stringere su Emi e l'allieva */
-.frame-studio img:not(.bollo) { object-position: 50% 50%; } /* foto già tagliata quadrata (studio-allenamento) */
+/* home "Lo studio": foto orizzontale in un riquadro quadrato, i due visi restano interi */
+.frame-risata img:not(.bollo) { object-position: 24% 50%; }
+/* community "Ci muoviamo anche fuori": la ragazza in bici è al centro, un po' in basso */
+.frame-bici img:not(.bollo) { object-position: 50% 62%; }
 /* foto verticale già mostrata per intero in larghezza: piccolo zoom verso destra */
 .frame-right img:not(.bollo) { transform: scale(1.16); transform-origin: 92% 62%; }
 
@@ -993,3 +995,163 @@ html { -webkit-tap-highlight-color: transparent; }
 @media (max-width: 359px) {
   .promo strong { font-size: 1rem; }
 }
+
+/* =====================================================================
+   TELEFONO E TABLET — un unico fondo continuo, nessuno stacco netto tra le sezioni
+   ---------------------------------------------------------------------
+   Richiesta di Emi: niente blocchi di colore che si tagliano di colpo.
+   Regole:
+   1. la pagina è tutta panna; il colore arriva da velature che si spengono prima dei bordi;
+   2. la foto della hero sfuma nel panna, le altre stanno in riquadri arrotondati;
+   3. i colori pieni restano solo dentro le card;
+   4. l'unico fondo scuro è il footer, che arriva con una sfumatura lunga.
+   Da 900px in su non cambia nulla.
+   ===================================================================== */
+@media (max-width: 899px) {
+  /* ---------- 1. fondo ---------- */
+  .section.bg-panna-scura, .section.bg-terracotta-soft, .marquee, .duo, .cta-split, .contact { background: var(--panna); }
+  .section.bg-terracotta-soft, .meet, .duo, .cta-split, .contact, .inizia, .community-intro {
+    --glow-a: var(--terracotta); --glow-b: var(--ambra);
+    background:
+      radial-gradient(60% 34% at 100% 40%, color-mix(in srgb, var(--glow-a) 34%, transparent), transparent),
+      radial-gradient(60% 32% at 0% 66%, color-mix(in srgb, var(--glow-b) 40%, transparent), transparent),
+      var(--panna);
+  }
+  .duo:has(.bg-ambra-soft), .cta-split:has(.bg-ambra-soft) { --glow-a: var(--ambra); --glow-b: var(--menta); }
+  .duo:has(.bg-menta), .contact { --glow-a: var(--menta); --glow-b: var(--ambra); }
+  .marquee { border-block: 0; padding-block: 12px; }
+
+  /* ---------- 2. hero: la foto sfuma nella pagina, il testo è scuro su chiaro ---------- */
+  .phero, .hero {
+    --tint: var(--panna); background: var(--panna); color: var(--cioccolato);
+    --text-soft: var(--mattone); --line: color-mix(in srgb, var(--cioccolato) 16%, transparent);
+  }
+  .phero:has(.phero__text.bg-mattone) { --tint: var(--panna); }
+  .phero .phero__text { --text-soft: var(--mattone); --line: color-mix(in srgb, var(--cioccolato) 16%, transparent); }
+  .phero .phero__media { inset: 0 0 auto; height: var(--photo-h); }
+  .hero__media { height: 74%; inset-block-end: auto; }
+  .hero__media img:not(.bollo), .hero__media--batti img:not(.bollo), .phero .phero__media img:not(.bollo) {
+    -webkit-mask-image: linear-gradient(to bottom, #000 58%, rgb(0 0 0 / 0.8) 70%, rgb(0 0 0 / 0.38) 84%, rgb(0 0 0 / 0.1) 94%, transparent);
+    mask-image: linear-gradient(to bottom, #000 58%, rgb(0 0 0 / 0.8) 70%, rgb(0 0 0 / 0.38) 84%, rgb(0 0 0 / 0.1) 94%, transparent);
+  }
+  /* velo scuro in alto, solo dietro alla barra */
+  .hero::after { background: linear-gradient(to bottom, rgb(var(--scrim) / 0.5), transparent 18%); }
+  .phero::after {
+    content: ""; position: absolute; z-index: -1; inset: 0 0 auto; height: 112px; pointer-events: none;
+    background: linear-gradient(to bottom, rgb(var(--scrim) / 0.55), transparent);
+  }
+  body:has(.phero) .nav:not(.is-scrolled) { background-color: transparent; color: var(--panna); }
+  body:has(.phero) .nav:not(.is-scrolled) .nav__cta { --btn-bg: var(--panna); --btn-fg: var(--cioccolato); }
+  .phero .bollo, .phero--gruppo .bollo { top: calc(var(--nav-h) + 10px); }
+  .phero--reverse .bollo, .phero--gruppo .bollo { display: none; } /* coprirebbe i visi (metodo) e il gruppo (eventi) */
+
+  .hero .btn--ambra, .phero .btn:not(.btn--ghost) { --btn-bg: var(--mattone); --btn-fg: var(--panna); }
+  .hero .hero__tag { background: var(--ambra); box-shadow: none; }
+  .hero .hero__tag::before { background: currentColor; opacity: 0.7; }
+  .hero__chips li {
+    background: color-mix(in srgb, var(--panna) 60%, transparent);
+    border-color: color-mix(in srgb, var(--mattone) 32%, transparent);
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+
+  /* Welcome Benefit: una card a pillola invece di una fascia piena */
+  .promo { background: none; padding: 4px var(--gutter) 0; }
+  .promo__inner { background: var(--ambra-soft); border-radius: var(--r-pill); padding: 12px 14px; gap: 6px; font-size: 0.875rem; }
+  .promo strong { font-size: 1.0625rem; }
+  .promo:active { background: none; }
+  .promo:active .promo__inner { background: color-mix(in srgb, var(--ambra) 55%, var(--panna)); }
+  .promo:has(a:focus-visible) { outline: 0; }
+  .promo:has(a:focus-visible) .promo__inner { outline: 2px solid var(--cioccolato); outline-offset: 2px; }
+
+  /* ---------- 3. foto + testo: la foto è un riquadro arrotondato ---------- */
+  .duo, .cta-split, .contact { padding-block: 32px; }
+  .duo__media, .cta-split__media, .contact__photo {
+    min-height: 0; aspect-ratio: 5 / 4; margin-inline: var(--gutter); border-radius: var(--r-card);
+  }
+  .contact__photo { aspect-ratio: 1; overflow: hidden; }
+  .duo__text, .cta-split__card, .contact__card { background: none; padding: 32px var(--gutter) 24px; }
+  .duo__text::before, .cta-split__card::before, .contact__card::before { content: none; }
+
+  /* banner fotografici: stessa forma delle altre foto */
+  .banner--split { margin-inline: var(--gutter); border-radius: var(--r-card); height: clamp(400px, 62svh, 560px); }
+
+  /* ---------- 4. sezioni che erano mattone pieno ---------- */
+  .meet, .inizia { color: var(--cioccolato); --text-soft: var(--mattone); --line: color-mix(in srgb, var(--cioccolato) 16%, transparent); }
+  .meet__quote, .meet__num, .inizia__num, .inizia__step--welcome .inizia__num { color: var(--mattone); }
+  .meet__points, .meet__points li { border-color: var(--line); }
+  .meet__points p, .inizia__note, .inizia__prices span { color: var(--text-soft); }
+  .meet__arch { border-color: color-mix(in srgb, var(--mattone) 50%, transparent); }
+  .meet .btn--light, .inizia .btn--light { --btn-bg: var(--mattone); --btn-fg: var(--panna); }
+  .inizia__step { border-color: transparent; background: var(--menta-soft); }
+  .inizia__step:last-child { background: var(--terracotta-soft); }
+  .inizia__step--welcome { background: var(--ambra); }
+  .inizia__step > p:not(.inizia__fig), .inizia__step > p strong { color: var(--cioccolato); }
+  .inizia__prices { border-color: color-mix(in srgb, var(--cioccolato) 18%, transparent); }
+  .inizia__prices span { color: var(--cioccolato); }
+
+  /* recensioni, FAQ e journal: velature spostate lontano dai bordi, così non si tagliano */
+  .reviews {
+    background:
+      radial-gradient(56% 24% at 100% 32%, color-mix(in srgb, var(--menta) 80%, transparent), transparent),
+      radial-gradient(70% 22% at 20% 60%, color-mix(in srgb, var(--menta) 60%, transparent), transparent),
+      radial-gradient(50% 16% at 80% 80%, color-mix(in srgb, var(--ambra) 30%, transparent), transparent),
+      var(--panna);
+  }
+  .faq-flow {
+    background:
+      radial-gradient(50% 14% at 100% 16%, color-mix(in srgb, var(--menta) 75%, transparent), transparent),
+      radial-gradient(54% 16% at 0% 44%, color-mix(in srgb, var(--menta) 55%, transparent), transparent),
+      radial-gradient(60% 15% at 0% 78%, color-mix(in srgb, var(--terracotta) 32%, transparent), transparent),
+      radial-gradient(60% 13% at 100% 85%, color-mix(in srgb, var(--ambra) 45%, transparent), transparent),
+      var(--panna);
+  }
+  .journal-flow {
+    background:
+      radial-gradient(56% 16% at 100% 18%, color-mix(in srgb, var(--menta) 80%, transparent), transparent),
+      radial-gradient(58% 18% at 0% 44%, color-mix(in srgb, var(--menta) 60%, transparent), transparent),
+      radial-gradient(60% 18% at 100% 70%, color-mix(in srgb, var(--terracotta) 34%, transparent), transparent),
+      radial-gradient(60% 14% at 0% 84%, color-mix(in srgb, var(--ambra) 48%, transparent), transparent),
+      var(--panna);
+  }
+
+  /* mappa: riquadro visibile anche ora che la sezione è panna */
+  .map { background: var(--panna-scura); }
+
+  /* ---------- 5. footer: arriva con un tramonto lungo, non con un taglio ---------- */
+  .footer {
+    padding-top: 260px;
+    background: linear-gradient(to bottom,
+      var(--panna) 0,
+      color-mix(in srgb, var(--ambra) 38%, var(--panna)) 52px,
+      color-mix(in srgb, var(--terracotta) 62%, var(--ambra-soft)) 114px,
+      color-mix(in srgb, var(--terracotta) 55%, var(--mattone)) 176px,
+      var(--mattone) 244px);
+  }
+  .footer__timbro { top: 248px; }
+  /* voci in due colonne: metà dello scorrimento */
+  .footer__cols { gap: 32px 24px; }
+  .footer__cols > div:nth-child(1), .footer__cols > div:nth-child(4) { grid-column: 1 / -1; }
+  .footer__cols > div:nth-child(1) ul, .footer__cols > div:nth-child(4) ul { grid-template-columns: 1fr 1fr; column-gap: 24px; }
+  .footer__cols > div:nth-child(4) { order: 5; }
+}
+@media (max-width: 699px) {
+  /* con un fondo unico gli spazi sopra e sotto si sommano: bastano più piccoli */
+  :root { --space-section: 54px; }
+  .meet { padding-block: 56px; }
+  .banner--salto { background: none; color: var(--cioccolato); padding-inline: var(--gutter); }
+  .banner--salto > picture { border-radius: var(--r-card); }
+  .banner--salto .banner__text { padding: 24px 0 24px; }
+  /* community, "In calendario": il bollo sta accanto al titolo e il link da solo sotto */
+  .section-head__aside .bollo { display: none; }
+}
+@media (min-width: 700px) and (max-width: 899px) {
+  .banner--salto { margin-inline: var(--gutter); border-radius: var(--r-card); }
+}
+@media (max-width: 379px) {
+  /* telefoni piccoli: il timbro non copre il bottone e il Welcome Benefit si legge intero */
+  .footer__timbro { top: 208px; }
+  .promo__inner { padding-inline: 10px; gap: 5px; font-size: 0.8125rem; }
+  .promo strong { font-size: 1rem; }
+}
+/* Safari su iPhone: l'ombra (filter) del bollo dentro un blocco animato lo faceva tagliare al bordo della foto */
+@media (max-width: 899px) { .bollo { filter: none; } }
