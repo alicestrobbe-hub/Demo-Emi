@@ -78,6 +78,7 @@ const COMMUNITY = {
   "IMG_1026.JPG": "community-moto-acqua",
   "ddaa67cf-2ca3-45d2-9d8e-6bfde16e0f61.jpg": "community-yoga-tramonto",
   "cd80dace-6ce2-4d73-a7cd-d2cd3f094544.jpg": "community-skatepark",
+  "2e99a0e2-d31e-44ad-8ecd-3c7d13d1646e.jpg": "community-rilassamento-spiaggia",
 };
 
 async function exportOne(file, name, manifest) {

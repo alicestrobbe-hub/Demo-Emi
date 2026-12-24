@@ -480,5 +480,13 @@
       800,
       1600
     ]
+  },
+  "community-rilassamento-spiaggia": {
+    "width": 1600,
+    "height": 1066,
+    "widths": [
+      800,
+      1600
+    ]
   }
 }

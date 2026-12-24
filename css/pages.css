@@ -566,6 +566,11 @@ html:not(.js) .principles__body p { opacity: 1; }
 .frame-skate img:not(.bollo) { object-position: 50% 72%; }
 /* community "Puoi unirti anche tu": il gruppo al centro, le tavole in primo piano */
 .frame-surf img { object-position: 52% 60%; }
+/* community "Viaggi ed esperienze": la ragazza sulla moto d'acqua sta a destra del centro */
+.frame-moto img:not(.bollo) { object-position: 56% 50%; }
+@media (max-width: 899px) { .frame-moto img:not(.bollo) { object-position: 100% 50%; } } /* spostata a sinistra: il bollo non copre la mano */
+/* galleria community: sul telefono la foto si taglia ai lati, restano i visi delle due ragazze distese */
+.frame-distese img { object-position: 0 50%; }
 /* foto verticale già mostrata per intero in larghezza: piccolo zoom verso destra */
 .frame-right img:not(.bollo) { transform: scale(1.16); transform-origin: 92% 62%; }
 
