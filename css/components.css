@@ -464,6 +464,32 @@ html.menu-open body .nav.nav { color: var(--cioccolato); border-color: transpare
 /* icone di Instagram e WhatsApp con i colori originali (assets/brand/instagram.svg, whatsapp.svg) */
 .brand-icon { width: 22px; height: 22px; flex: none; }
 
+/* WhatsApp sempre a portata di mano, in basso a destra su tutte le pagine (Emi, 2026-12-26).
+   Sta sotto al menu del telefono (z-index 90), che quindi lo copre. */
+.wa-float {
+  position: fixed; z-index: 80;
+  right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  width: 52px; height: 52px; border-radius: var(--r-pill);
+  background: #1FA855; color: #fff; text-decoration: none; font-weight: 600; font-size: var(--fs-small);
+  box-shadow: 0 12px 28px -12px rgb(var(--scrim) / 0.55);
+  transition: transform var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
+}
+.wa-float svg { width: 28px; height: 28px; flex: none; }
+.wa-float__label { display: none; }
+.wa-float:hover { color: #fff; transform: translateY(-2px); box-shadow: 0 18px 34px -14px rgb(var(--scrim) / 0.6); }
+.wa-float:focus-visible { outline: 3px solid var(--cioccolato); outline-offset: 3px; }
+@media (min-width: 960px) {
+  .wa-float { right: 28px; bottom: 24px; width: auto; height: 56px; padding: 0 22px 0 16px; background: var(--panna); color: var(--cioccolato); box-shadow: 0 14px 34px -14px rgb(var(--scrim) / 0.5), 0 0 0 1px var(--line); }
+  .wa-float:hover { color: var(--cioccolato); }
+  .wa-float svg { color: #1FA855; }
+  .wa-float__label { display: inline; }
+  /* in Contatti resta tondo: con la scritta coprirebbe il testo della privacy del form */
+  [data-page="contatti"] .wa-float { width: 56px; padding: 0; }
+  [data-page="contatti"] .wa-float__label { display: none; }
+}
+@media print { .wa-float { display: none; } }
+
 /* "Google" con i colori originali del marchio */
 .google-word { font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; }
 .google-word > span:nth-child(1), .google-word > span:nth-child(4) { color: #4285F4; }

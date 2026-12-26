@@ -1,7 +1,8 @@
 /*
  * ⚙️ IMPOSTAZIONI DEL SITO — un solo posto da cambiare
  *
- * Il numero di Emi NON va sul sito (Emi, 2026-12-15): lo hanno solo le iscritte, nell'area clienti.
+ * Il numero di Emi è sul sito dal 2026-12-26 (scelta di Emi): pulsante WhatsApp fisso su tutte le pagine
+ * (tools/partials/whatsapp.html) e, scritto, nella pagina Contatti (contatti.html). Il form resta com'è.
  * I pulsanti "Prenota una prova" portano al form contatti, con "Vorrei prenotare una prova" già scelto.
  *
  * prenotaUrl: lasciarlo vuoto finché la prenotazione online della prova (gestionale, pagina /prova)
